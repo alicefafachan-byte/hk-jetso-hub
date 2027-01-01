@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="香港每日 Jetso ＆ 最抵支付指南：滙豐 Red 卡、渣打國泰 Mastercard、渣打 Simply Cash、AlipayHK、PayMe。支援 HKTVmall、foodpanda、Keeta、iHerb、Olive Young、萬寧等。" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="HK Jetso" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>香港每日 Jetso ＆ 最抵支付指南</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5f7;
+      --card: #ffffff;
+      --card-muted: #f8f9fb;
+      --secondary: #eef0f4;
+      --secondary-foreground: #1d1d1f;
+      --foreground: #1d1d1f;
+      --muted-foreground: #636873;
+      --border: #e3e6ec;
+      --primary: #c81e2b;
+      --primary-foreground: #ffffff;
+      --link: #0066cc;
+      --success: #0f766e;
+      --success-bg: #e6f4f1;
+      --success-border: #b8e1d9;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fde68a;
+      --error: #be123c;
+      --error-bg: #ffe4e6;
+      --error-border: #fecdd3;
+      --primary-soft-bg: #fdebec;
+      --primary-soft-border: #f7c5c9;
+      --muted-soft-bg: #f0f2f5;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", "Hiragino Sans GB", "Microsoft JhengHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f1115;
+        --card: #181b22;
+        --card-muted: #13161c;
+        --secondary: #232732;
+        --secondary-foreground: #f1f3f7;
+        --foreground: #f1f3f7;
+        --muted-foreground: #9ca3af;
+        --border: #2a2f3a;
+        --primary: #e03e4b;
+        --primary-foreground: #ffffff;
+        --link: #60a5fa;
+        --success: #2dd4bf;
+        --success-bg: rgba(45, 212, 191, 0.14);
+        --success-border: rgba(45, 212, 191, 0.30);
+        --warning: #fbbf24;
+        --warning-bg: rgba(251, 191, 36, 0.14);
+        --warning-border: rgba(251, 191, 36, 0.30);
+        --error: #fb7185;
+        --error-bg: rgba(251, 113, 133, 0.14);
+        --error-border: rgba(251, 113, 133, 0.30);
+        --primary-soft-bg: rgba(224, 62, 75, 0.16);
+        --primary-soft-border: rgba(224, 62, 75, 0.36);
+        --muted-soft-bg: rgba(156, 163, 175, 0.14);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: inherit;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: max(24px, env(safe-area-inset-left));
+        padding-right: max(24px, env(safe-area-inset-right));
+      }
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      padding-bottom: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+    }
+
+    @media (min-width: 640px) {
+      .site-title { font-size: 21px; }
+    }
+
+    .site-subtitle {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { opacity: 0.9; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      font-weight: 500;
+    }
+    .btn-ghost:hover {
+      background: var(--secondary);
+      color: var(--foreground);
+    }
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-link:hover { text-decoration: underline; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-bottom: -1px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-btn:hover { color: var(--foreground); }
+    .tab-btn.active {
+      color: var(--foreground);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main */
+    main {
+      padding-top: 18px;
+      padding-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Cards & panels */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 640px) {
+      .card-lg { padding: 22px; }
+    }
+
+    .card-muted {
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .section-desc {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-soft-bg); color: var(--primary); border-color: var(--primary-soft-border); }
+    .badge-success { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
+    .badge-error { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
+    .badge-muted { background: var(--muted-soft-bg); color: var(--muted-foreground); border-color: var(--border); }
+
+    /* Info banner */
+    .info-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .info-banner strong { color: var(--foreground); }
+    .info-banner p { margin: 0; }
+    .info-banner p + p { margin-top: 3px; }
+
+    /* Grids */
+    .grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) and (max-width: 899px) {
+      .grid-7 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .field-label {
+      color: var(--muted-foreground);
+      font-weight: 600;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      color: var(--foreground);
+      font-size: 14px; /* Prevents iOS Safari auto-zoom */
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chip:hover { background: var(--secondary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-foreground);
+      font-weight: 600;
+    }
+
+    /* Winner & Card Swatches */
+    .card-swatch-red { background: linear-gradient(135deg, #c81e2b 0%, #8c111b 100%); color: #ffffff; }
+    .card-swatch-cathay { background: linear-gradient(135deg, #006564 0%, #003e3f 100%); color: #ffffff; }
+    .card-swatch-scb { background: linear-gradient(135deg, #0473ea 0%, #024998 100%); color: #ffffff; }
+    .card-swatch-alipay { background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%); color: #ffffff; }
+    .card-swatch-payme { background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%); color: #ffffff; }
+
+    .winner-box {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+    .winner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .swatch-tile {
+      width: 48px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .swatch-mini {
+      width: 24px;
+      height: 20px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .compare-card {
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .compare-card.is-winner {
+      border-color: var(--primary);
+      background: var(--primary-soft-bg);
+    }
+
+    /* Card showcase in tab 4 */
+    .cc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .cc-face {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cc-body {
+      padding: 16px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .divider {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--muted-foreground);
+      font-weight: 600;
+    }
+
+    /* Lists */
+    .tip-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tip-list strong { color: var(--foreground); }
+
+    /* Deal card */
+    .deal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .deal-card.is-expired { opacity: 0.6; }
+    .deal-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    /* Weekly Calendar */
+    .day-col {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .day-col.is-today {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft-bg);
+    }
+    .day-item {
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .tone-success { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+    .tone-warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
+    .tone-primary { background: var(--primary-soft-bg); color: var(--primary); border-color: var(--primary-soft-border); }
+    .tone-muted { background: var(--muted-soft-bg); color: var(--muted-foreground); border-color: var(--border); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--foreground);
+      color: var(--background);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Utilities */
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+    .stack-lg { display: flex; flex-direction: column; gap: 18px; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-lg { font-size: 18px; }
+    .text-muted { color: var(--muted-foreground); }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-error { color: var(--error); }
+    .text-primary { color: var(--primary); }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    input[type="range"], input[type="checkbox"] { accent-color: var(--primary); }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      padding: 12px 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="brand-row">
+            <h1 class="site-title">香港每日 Jetso ＆ 最抵支付指南</h1>
+            <span id="todayBadge" class="badge badge-primary tabular-nums"></span>
+          </div>
+          <p class="site-subtitle">滙豐 Red · 渣打國泰 · 渣打 Simply Cash · AlipayHK · PayMe</p>
+        </div>
+        <div class="header-actions">
+          <button id="openAddDealBtn" type="button" class="btn btn-primary">＋ 記低優惠</button>
+          <button id="toggleCapDrawerBtn" type="button" class="btn btn-secondary">本月上限</button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="主導覽">
+        <button data-tab="picker" class="tab-btn active" type="button">今日點畀錢最抵</button>
+        <button data-tab="deals" class="tab-btn" type="button">每日 Jetso 情報</button>
+        <button data-tab="merchants" class="tab-btn" type="button">商戶速查表</button>
+        <button data-tab="cards" class="tab-btn" type="button">我的信用卡＆電子錢包</button>
+        <button data-tab="calendar" class="tab-btn" type="button">每週日曆</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Data Transparency Banner -->
+    <div id="infoBanner" class="info-banner">
+      <div style="flex:1; min-width: 220px;">
+        <p><strong>資料基準日：2027 年 1 月 1 日</strong> · 支援 iPhone Safari「加入主畫面」</p>
+        <p>日期、星期幾、優惠倒數同 Red 卡每月上限重置都會自動更新。萬寧 88 折快閃同每日新出 promo code 請以官方公布為準，亦可用「＋ 記低優惠」隨時儲存在呢部裝置。</p>
+      </div>
+      <button id="dismissBannerBtn" type="button" class="btn btn-ghost">收埋</button>
+    </div>
+
+    <!-- Collapsible Cap Tracker Panel -->
+    <section id="capPanel" class="card stack-md hidden fade-in">
+      <div class="row-between">
+        <div>
+          <h2 class="section-title" style="font-size:15px;">滙豐 Red 卡每月高回贈上限追蹤</h2>
+          <p class="section-desc">超過上限後回贈會跌至 0.4%，計算機將會自動轉推渣打 Simply Cash 或國泰卡。</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="resetCapsBtn" type="button" class="btn btn-ghost">每月重置</button>
+          <button id="closeCapPanelBtn" type="button" class="btn btn-secondary">關閉</button>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card-muted stack-sm">
+          <div class="row-between">
+            <div>
+              <div class="text-xs font-semibold">網上購物 4%「獎賞錢」</div>
+              <div class="text-xs text-muted">HKTVmall / foodpanda / Keeta / iHerb / Olive Young 網店</div>
+            </div>
+            <span id="onlineCapPct" class="text-xs font-bold tabular-nums text-primary"></span>
+          </div>
+          <div class="progress-track">
+            <div id="onlineCapBar" class="progress-bar" style="width:0%; background: var(--primary);"></div>
+          </div>
+          <div class="row-between text-xs">
+            <span id="onlineCapText" class="tabular-nums text-muted"></span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input id="onlineCapInput" type="number" min="0" max="20000" step="50" class="input tabular-nums" style="width:94px; padding:5px 8px;" />
+              <button id="addOnline500" type="button" class="btn btn-ghost">+500</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-muted stack-sm">
+          <div class="row-between">
+            <div>
+              <div class="text-xs font-semibold">指定商戶 8%「獎賞錢」</div>
+              <div class="text-xs text-muted">壽司郎 / 譚仔 / Bakehouse / Olive Young 韓國 / 日本 FamilyMart</div>
+            </div>
+            <span id="desigCapPct" class="text-xs font-bold tabular-nums text-success"></span>
+          </div>
+          <div class="progress-track">
+            <div id="desigCapBar" class="progress-bar" style="width:0%; background: var(--success);"></div>
+          </div>
+          <div class="row-between text-xs">
+            <span id="desigCapText" class="tabular-nums text-muted"></span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input id="desigCapInput" type="number" min="0" max="5000" step="50" class="input tabular-nums" style="width:94px; padding:5px 8px;" />
+              <button id="addDesig200" type="button" class="btn btn-ghost">+200</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider" style="display:flex; flex-wrap:wrap; gap:14px; font-size:12px;">
+        <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
+          <input id="regMannings" type="checkbox" />
+          <span>已於 Reward+ 登記「最紅冬日賞－萬寧」（最高 10%）</span>
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
+          <input id="regWinterDining" type="checkbox" />
+          <span>已於 Reward+ 登記「最紅冬日賞－本地餐飲／海外」</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 1: SMART PICKER -->
+    <section id="tab-picker" class="tab-panel stack-lg fade-in">
+      <div id="todayHighlights" class="grid grid-3"></div>
+
+      <div class="card card-lg stack-lg">
+        <div class="row-between" style="align-items:flex-start;">
+          <div>
+            <h2 class="section-title">點畀錢最抵？即時計算機</h2>
+            <p class="section-desc">揀商戶或者消費類別，系統會計埋外幣 1.95% 手續費、Red 卡上限同今日星期幾！</p>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--muted-foreground);">
+            <span>模擬日子：</span>
+            <select id="daySelect" class="select" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="0">星期日（週末加碼）</option>
+              <option value="1">星期一</option>
+              <option value="2">星期二</option>
+              <option value="3">星期三（萬寧開心星期三）</option>
+              <option value="4">星期四</option>
+              <option value="5">星期五（週末加碼）</option>
+              <option value="6">星期六（週末加碼）</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="stack-sm">
+          <div class="text-xs font-semibold text-muted">常用商戶／場景一鍵切換</div>
+          <div id="merchantChips" class="chip-group"></div>
+        </div>
+
+        <div class="grid grid-4 divider">
+          <label class="field">
+            <span class="field-label">消費類別</span>
+            <select id="categorySelect" class="select">
+              <option value="online_hkd">網上購物 / 外賣（港幣）</option>
+              <option value="online_fx">網上購物（外幣 / 跨境）</option>
+              <option value="red_designated_hkd">HSBC Red 本地指定商戶</option>
+              <option value="red_designated_fx">HSBC Red 海外指定（韓 OY / 日 FamilyMart）</option>
+              <option value="mannings">萬寧門市（單一簽賬）</option>
+              <option value="dining_hkd">本地實體餐飲 / 食肆</option>
+              <option value="overseas_fx">去旅行 / 海外實體簽賬（外幣）</option>
+              <option value="cathay_hkexpress">國泰航空 / HK Express 官網</option>
+              <option value="supermarket">本地超市 / 百佳 / 惠康</option>
+              <option value="local_general">一般本地零售 / 大額港幣</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">簽賬金額（折合 HK$）</span>
+            <input id="amountInput" type="number" min="1" step="10" value="500" class="input tabular-nums" inputmode="decimal" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">若有 AlipayHK 即減券（HK$）</span>
+            <input id="alipayCouponInput" type="number" min="0" step="1" value="0" class="input tabular-nums" inputmode="decimal" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">若有 PayMe 即減券（HK$）</span>
+            <input id="paymeCouponInput" type="number" min="0" step="1" value="0" class="input tabular-nums" inputmode="decimal" />
+          </label>
+        </div>
+
+        <div class="row-between text-xs">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+            <label style="display:inline-flex; align-items:center; gap:8px; color:var(--muted-foreground);">
+              <span>里數估值：</span>
+              <input id="mileValueSlider" type="range" min="0.08" max="0.16" step="0.01" value="0.10" style="width:96px;" />
+              <span id="mileValueLabel" class="font-semibold tabular-nums" style="color:var(--foreground);">HK$0.10 / 里</span>
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:var(--muted-foreground);">
+              <input id="preferCashToggle" type="checkbox" checked />
+              <span>以「淨現金價值（HK$）」排先後</span>
+            </label>
+          </div>
+          <span id="activeMerchantNote" class="text-muted"></span>
+        </div>
+
+        <div id="winnerBox" class="winner-box"></div>
+
+        <div class="stack-sm">
+          <div class="row-between">
+            <h3 style="margin:0; font-size:12px; font-weight:600; color:var(--muted-foreground);">所有支付方法比較（已扣 FX 1.95% 外幣手續費）</h3>
+            <button id="recordSpendBtn" type="button" class="btn-link">＋ 計入本月 Red 卡上限</button>
+          </div>
+          <div id="comparisonList" class="grid grid-3"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="text-xs font-bold">萬寧 88 折日攻略（1 天 / 3 天全場 88 折）</div>
+          <ul class="tip-list">
+            <li>萬寧一般會喺週末前或月末推出「1 天 / 3 天全場 88 折」，記得睇官網 / App 公告，<strong>唔可以同現金優惠券同時用</strong>。</li>
+            <li>如果 88 折剛巧撞正 <strong>星期五至日</strong>，同時登記咗 HSBC「最紅冬日賞－萬寧」，單一折實滿 <strong>HK$1,000</strong> 用滙豐 Red 卡有機會疊加額外 <strong>10%「獎賞錢」</strong>（連基本 0.4% = 10.4%）！</li>
+            <li>若唔夠 HK$1,000 或者無登記：用 <strong>渣打 Simply Cash（1.5%）</strong>，除非 PayMe / AlipayHK 有更高面額即減券。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="text-xs font-bold">AlipayHK / PayMe 疊加小貼士</div>
+          <ul class="tip-list">
+            <li>經 AlipayHK 或 PayMe 畀網購 / 外賣錢，<strong>滙豐 Red 卡通常唔計 4% 網購回贈</strong>，所以一定要用「即減券」金額去同「直接刷 Red 卡賺 4%」比較！</li>
+            <li>簡單口訣：單筆 HK$100，只要券減 <strong>&gt; HK$4</strong> 就值得轉用 AlipayHK / PayMe；單筆 HK$300，券減 <strong>&gt; HK$12</strong> 就會贏 Red 卡。</li>
+            <li>買 <strong>iHerb / 跨境網店</strong> 記得留意有冇 1% 港幣跨境交易費（CBF）或外幣 1.95% 手續費，結帳時用計算機比較最穩陣。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DAILY DEALS -->
+    <section id="tab-deals" class="tab-panel stack-md hidden fade-in">
+      <div class="card stack-sm">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <input id="dealSearch" type="search" placeholder="搜尋商戶、萬寧、iHerb、Alipay、PayMe..." class="input" style="flex:1; min-width:200px;" />
+          <select id="dealStatusFilter" class="select" style="width:auto; min-width:150px;">
+            <option value="all">全部狀態</option>
+            <option value="verified">已核實優惠（2027-01）</option>
+            <option value="recurring">週期性 / 待留意公告</option>
+            <option value="saved">我嘅收藏</option>
+            <option value="custom">我新增嘅優惠</option>
+          </select>
+        </div>
+        <div id="dealCategoryChips" class="chip-group"></div>
+      </div>
+
+      <div id="dealsGrid" class="grid grid-2"></div>
+      <div id="dealsEmpty" class="card hidden" style="text-align:center; padding:36px 16px; color:var(--muted-foreground); font-size:12px;">
+        搵唔到符合條件嘅優惠，試吓清空搜尋或者按「＋ 記低優惠」自己加一條！
+      </div>
+    </section>
+
+    <!-- TAB 3: MERCHANTS -->
+    <section id="tab-merchants" class="tab-panel stack-md hidden fade-in">
+      <div class="row-between">
+        <div>
+          <h2 class="section-title">常用商戶最抵支付速查</h2>
+          <p class="section-desc">按「入計算機比較」即可連同今日優惠自動計數。</p>
+        </div>
+        <input id="merchantSearch" type="search" placeholder="搵商戶（如 HKTVmall、Olive Young）" class="input" style="max-width:280px;" />
+      </div>
+      <div id="merchantsGrid" class="grid grid-3"></div>
+    </section>
+
+    <!-- TAB 4: MY CARDS -->
+    <section id="tab-cards" class="tab-panel stack-lg hidden fade-in">
+      <div class="grid grid-3">
+        <article class="cc-card">
+          <div class="cc-face card-swatch-red">
+            <div class="row-between">
+              <span class="text-xs" style="opacity:0.9;">HSBC HK</span>
+              <span class="badge" style="background:rgba(0,0,0,0.25); color:#fff;">永久免年費</span>
+            </div>
+            <div>
+              <h3 style="margin:0; font-size:16px; font-weight:700;">滙豐 Red 信用卡</h3>
+              <p style="margin:2px 0 0; font-size:12px; opacity:0.9;">網購 4% · 指定商戶 8% · 「獎賞錢」即時入賬</p>
+            </div>
+          </div>
+          <div class="cc-body">
+            <div class="stack-sm">
+              <div class="kv-row"><span class="text-muted">指定商戶（首 $1,250/月）</span><strong class="tabular-nums">8% RC</strong></div>
+              <div class="kv-row"><span class="text-muted">合資格網購（首 $10,000/月）</span><strong class="tabular-nums">4% RC</strong></div>
+              <div class="kv-row"><span class="text-muted">其他簽賬／八達通 AAVS</span><span class="tabular-nums">0.4% RC</span></div>
+              <div class="kv-row"><span class="text-muted">外幣交易手續費（FX）</span><span class="tabular-nums text-warning font-semibold">1.95%</span></div>
+              <div class="kv-row"><span class="text-muted">兌換里數率</span><span class="tabular-nums">$1 RC = 10 里</span></div>
+            </div>
+            <div class="divider text-muted">
+              <div class="font-semibold" style="color:var(--foreground); margin-bottom:4px;">8% 指定商戶名單（2027）</div>
+              <p style="margin:0 0 4px;">本地：壽司郎、譚仔三哥、譚仔雲南米線、丸亀製麺、山牛、Bakehouse、Decathlon HK、NAMCO、TAITO STATION、Sephora、@cosme STORE、3COINS</p>
+              <p style="margin:0;">海外：<strong>南韓 Olive Young</strong>（實體）、日本 FamilyMart、Suica、Mobile Tmoney</p>
+            </div>
+            <div class="divider text-warning">注意：AlipayHK / PayMe 等電子錢包交易唔計網購 4%。</div>
+          </div>
+        </article>
+
+        <article class="cc-card">
+          <div class="cc-face card-swatch-cathay">
+            <div class="row-between">
+              <span class="text-xs" style="opacity:0.9;">Standard Chartered × Cathay</span>
+              <span class="badge" style="background:rgba(0,0,0,0.25); color:#fff;">儲里數主力</span>
+            </div>
+            <div>
+              <h3 style="margin:0; font-size:16px; font-weight:700;">渣打國泰 Mastercard</h3>
+              <p style="margin:2px 0 0; font-size:12px; opacity:0.9;">食肆／酒店／外幣無上限 HK$4 = 1 里</p>
+            </div>
+          </div>
+          <div class="cc-body">
+            <div class="stack-sm">
+              <div class="kv-row"><span class="text-muted">國泰／HK Express 官網</span><strong class="tabular-nums">低至 $2 = 1 里*</strong></div>
+              <div class="kv-row"><span class="text-muted">食肆／酒店／海外外幣</span><strong class="tabular-nums">$4 = 1 里（無上限）</strong></div>
+              <div class="kv-row"><span class="text-muted">一般本地港幣簽賬</span><span class="tabular-nums">$6 = 1 里（無上限）</span></div>
+              <div class="kv-row"><span class="text-muted">外幣交易手續費（FX）</span><span class="tabular-nums text-warning font-semibold">1.95%</span></div>
+              <div class="kv-row"><span class="text-muted">入賬方式</span><span>每月自動入國泰戶口</span></div>
+            </div>
+            <div class="divider text-muted">
+              <div class="font-semibold" style="color:var(--foreground); margin-bottom:4px;">點解要用呢張？</div>
+              <p style="margin:0 0 4px;">• 去旅行大額外幣簽賬（$4/里無上限，遠勝 Simply Cash 淨 0.05%）</p>
+              <p style="margin:0 0 4px;">• 本地食飯（非指定商戶）無上限 $4/里</p>
+              <p style="margin:0;">• 免轉換 Asia Miles 手續費</p>
+            </div>
+            <div class="divider text-muted">*註：國泰/HK Express 低至 $2/里推廣按階段更新；本地港幣網購多數計 $6/里，建議優先用 Red 卡 4%。</div>
+          </div>
+        </article>
+
+        <article class="cc-card">
+          <div class="cc-face card-swatch-scb">
+            <div class="row-between">
+              <span class="text-xs" style="opacity:0.9;">Standard Chartered</span>
+              <span class="badge" style="background:rgba(0,0,0,0.25); color:#fff;">Cashback 兜底</span>
+            </div>
+            <div>
+              <h3 style="margin:0; font-size:16px; font-weight:700;">渣打 Simply Cash Visa</h3>
+              <p style="margin:2px 0 0; font-size:12px; opacity:0.9;">港幣 1.5% · 外幣 2% 無上限現金回贈</p>
+            </div>
+          </div>
+          <div class="cc-body">
+            <div class="stack-sm">
+              <div class="kv-row"><span class="text-muted">本地港幣（線上線下）</span><strong class="tabular-nums">1.5% 無上限</strong></div>
+              <div class="kv-row"><span class="text-muted">外幣簽賬（未扣 FX）</span><span class="tabular-nums">2.0% 無上限</span></div>
+              <div class="kv-row"><span class="text-muted">外幣交易手續費（FX）</span><span class="tabular-nums text-warning font-semibold">1.95%</span></div>
+              <div class="kv-row"><span class="text-muted">外幣淨回贈</span><strong class="tabular-nums text-error">僅 0.05%</strong></div>
+              <div class="kv-row"><span class="text-muted">最低簽賬要求</span><span>無</span></div>
+            </div>
+            <div class="divider text-muted">
+              <div class="font-semibold" style="color:var(--foreground); margin-bottom:4px;">點解要用呢張？</div>
+              <p style="margin:0 0 4px;">• 滙豐 Red 網購爆咗 $10,000 月上限後嘅首選</p>
+              <p style="margin:0 0 4px;">• 本地線下非指定零售、超市、萬寧平日（非推廣）</p>
+              <p style="margin:0;">• 唔儲里數想直接攞現金回贈嘅本地大額消費</p>
+            </div>
+            <div class="divider text-warning">注意：外幣淨回贈得 0.05%，去旅行盡量用渣打國泰或 Red 卡（韓 OY／日 FamilyMart）！</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="swatch-tile card-swatch-alipay" style="width:36px; height:36px;">支</span>
+            <div>
+              <h3 style="margin:0; font-size:14px; font-weight:700;">AlipayHK（支付寶香港）</h3>
+              <p class="section-desc">睇券出手 + A. Point 積分回贈 + 北上便利</p>
+            </div>
+          </div>
+          <ul class="tip-list">
+            <li>今期（至 2027/1/5）：「Alipay 冬日消費獎賞及商戶禮遇」，全港 6,000+ 參與商戶掃指定二維碼攞節慶券。</li>
+            <li>超市／百佳／淘寶／Keeta 不時有限時滿減券，結帳前先入「優惠券」或活動頁睇下。</li>
+            <li>信用卡綁定一般只賺基本回贈（或無回贈），<strong>唔好靠綁 Red 卡當網購 4%</strong>。</li>
+          </ul>
+        </div>
+        <div class="card stack-sm">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="swatch-tile card-swatch-payme" style="width:36px; height:36px;">P</span>
+            <div>
+              <h3 style="margin:0; font-size:14px; font-weight:700;">PayMe（HSBC 旗下）</h3>
+              <p class="section-desc">麥當勞 / 萬寧 / foodpanda 快閃滿減券神器</p>
+            </div>
+          </div>
+          <ul class="tip-list">
+            <li>今期（2027/1/1–1/10）：麥當勞快閃優惠券，消費滿 <strong>HK$40 即減 HK$4</strong>（入 PayMe App 領券）。</li>
+            <li>PayMe 唔時會同萬寧官網、foodpanda、HKTVmall 合作出滿減券，用計算機對比「即減 HK$」同「Red 卡 4%」。</li>
+            <li>信用卡增值條款常變，用嚟搶「高比例滿減券」最實際。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <h3 class="section-title" style="font-size:15px;">三張卡快速比較矩陣</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>消費場景</th>
+                <th>滙豐 Red</th>
+                <th>渣打國泰</th>
+                <th>渣打 Simply Cash</th>
+                <th>最推薦</th>
+              </tr>
+            </thead>
+            <tbody class="tabular-nums">
+              <tr>
+                <td class="font-semibold">港幣網購 / 外賣</td>
+                <td class="font-bold text-success">4%（首$10k）</td>
+                <td>$6/里（約1.7%）</td>
+                <td>1.5%</td>
+                <td class="font-bold text-primary">滙豐 Red</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">外幣網購（如 iHerb/OY）</td>
+                <td class="font-bold text-success">淨 2.05%</td>
+                <td>$4/里（扣FX淨約0.55%）*</td>
+                <td class="text-error">淨 0.05%</td>
+                <td class="font-bold text-primary">滙豐 Red（未爆額）</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">本地指定商戶（壽司郎/譚仔等）</td>
+                <td class="font-bold text-success">8%（首$1,250）</td>
+                <td>$4/里（食肆）</td>
+                <td>1.5%</td>
+                <td class="font-bold text-primary">滙豐 Red</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">南韓 OY / 日本 FamilyMart</td>
+                <td class="font-bold text-success">淨 6.05%</td>
+                <td>$4/里（扣FX）</td>
+                <td class="text-error">淨 0.05%</td>
+                <td class="font-bold text-primary">滙豐 Red（首$1,250）</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">本地一般食肆</td>
+                <td>0.4%</td>
+                <td class="font-bold text-success">$4/里（無上限）</td>
+                <td>1.5%</td>
+                <td class="font-bold text-primary">渣打國泰</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">去旅行 / 海外大額</td>
+                <td class="text-error">淨 -1.55%</td>
+                <td class="font-bold text-success">$4/里（無上限）</td>
+                <td class="text-error">淨 0.05%</td>
+                <td class="font-bold text-primary">渣打國泰</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">萬寧（五至日滿 $1k）</td>
+                <td class="font-bold text-success">高達 10.4%</td>
+                <td>$6/里</td>
+                <td>1.5%</td>
+                <td class="font-bold text-primary">滙豐 Red</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">一般本地零售 / 兜底</td>
+                <td>0.4%</td>
+                <td>$6/里</td>
+                <td class="font-bold text-success">1.5% 現金</td>
+                <td class="font-bold text-primary">Simply Cash</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-muted" style="margin:0;">*以 1 Asia Mile = HK$0.10 估算，$4/里相當於 2.5% 名義回贈，扣 1.95% 外幣手續費後淨約 0.55%。</p>
+      </div>
+    </section>
+
+    <!-- TAB 5: WEEKLY CALENDAR -->
+    <section id="tab-calendar" class="tab-panel stack-md hidden fade-in">
+      <div>
+        <h2 class="section-title">每週 Jetso 節奏一覽</h2>
+        <p class="section-desc">自動跟據香港時間高亮今日星期幾，一眼睇晒邊日買咩最抵。</p>
+      </div>
+      <div id="weeklyGrid" class="grid grid-7"></div>
+      <div class="card stack-sm">
+        <div class="text-xs font-bold">每月必記提醒</div>
+        <div class="grid grid-3 text-xs text-muted">
+          <div class="card-muted">
+            <div class="font-semibold" style="color:var(--foreground); margin-bottom:4px;">每月 1 號</div>
+            <p style="margin:0;">滙豐 Red 卡「網購 4%（$10,000）」同「指定商戶 8%（$1,250）」上限自動重置！</p>
+          </div>
+          <div class="card-muted">
+            <div class="font-semibold" style="color:var(--foreground); margin-bottom:4px;">萬寧 88 折快閃</div>
+            <p style="margin:0;">多數出現喺週末前或月末（1 天 / 3 天），出公告時記得按「＋ 記低優惠」。</p>
+          </div>
+          <div class="card-muted">
+            <div class="font-semibold" style="color:var(--foreground); margin-bottom:4px;">重要截止日期</div>
+            <p style="margin:0;">Alipay 冬日賞（2027/1/5）、PayMe 麥當勞 -$4（2027/1/10）、HSBC 最紅冬日賞（2027/2/28）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      提示：iPhone Safari 撳「分享 → 加至主畫面」就可以當 App 用！資料只儲存在你嘅瀏覽器本機。
+    </div>
+  </main>
+
+  <!-- Add Deal Modal -->
+  <div id="addDealModal" class="modal-backdrop hidden">
+    <div class="modal-box fade-in">
+      <div class="row-between">
+        <h3 style="margin:0; font-size:16px; font-weight:700;">＋ 記低新 Jetso / 優惠碼</h3>
+        <button id="closeAddModalBtn" type="button" class="btn btn-ghost">關閉</button>
+      </div>
+      <form id="addDealForm" class="stack-md">
+        <label class="field">
+          <span class="field-label">優惠標題 *</span>
+          <input id="dealTitleInput" required placeholder="例如：萬寧 3 天全場 88 折" class="input" />
+        </label>
+        <div class="grid grid-2">
+          <label class="field">
+            <span class="field-label">商戶 / 平台 *</span>
+            <input id="dealMerchantInput" required placeholder="例如：萬寧 / Keeta" class="input" />
+          </label>
+          <label class="field">
+            <span class="field-label">分類</span>
+            <select id="dealCatInput" class="select">
+              <option value="mannings">萬寧 / 藥妝</option>
+              <option value="online">外賣 / 網購</option>
+              <option value="alipay">AlipayHK</option>
+              <option value="payme">PayMe</option>
+              <option value="card">信用卡</option>
+              <option value="travel">旅遊 / 韓妝</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid grid-2">
+          <label class="field">
+            <span class="field-label">推薦支付方式</span>
+            <input id="dealPayInput" placeholder="例如：滙豐 Red 卡" class="input" />
+          </label>
+          <label class="field">
+            <span class="field-label">有效期 / 日期</span>
+            <input id="dealDateInput" placeholder="例如：1/8 - 1/10" class="input" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">優惠碼 / 備註</span>
+          <textarea id="dealDescInput" rows="3" placeholder="例如：滿 $288 用碼、唔可以同現金券疊加..." class="textarea"></textarea>
+        </label>
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">
+          <button id="cancelAddModalBtn" type="button" class="btn btn-secondary">取消</button>
+          <button type="submit" class="btn btn-primary">儲存優惠</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = 'hk_jetso_hub_v1';
+
+    function getHKNow() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Hong_Kong',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        weekday: 'short',
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const dowMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const iso = `${map.year}-${map.month}-${map.day}`;
+      return {
+        iso,
+        display: `${map.year}/${map.month}/${map.day}`,
+        monthKey: `${map.year}-${map.month}`,
+        dow: dowMap[map.weekday] ?? new Date().getDay(),
+      };
+    }
+
+    const HK_TODAY = getHKNow();
+
+    function daysUntil(endIso) {
+      if (!endIso) return null;
+      const t = Date.parse(`${HK_TODAY.iso}T00:00:00+08:00`);
+      const e = Date.parse(`${endIso}T00:00:00+08:00`);
+      return Math.round((e - t) / 86400000);
+    }
+
+    const DEFAULT_STATE = {
+      activeTab: 'picker',
+      onlineSpent: 0,
+      desigSpent: 0,
+      capMonth: HK_TODAY.monthKey,
+      regMannings: true,
+      regWinterDining: true,
+      mileValue: 0.10,
+      preferCash: true,
+      bannerDismissed: false,
+      savedDealIds: ['mannings-hsbc-winter', 'payme-mcd-jan'],
+      customDeals: [],
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    let state = loadState();
+    let capAutoResetNotice = false;
+    if (state.capMonth && state.capMonth !== HK_TODAY.monthKey) {
+      state.onlineSpent = 0;
+      state.desigSpent = 0;
+      state.capMonth = HK_TODAY.monthKey;
+      capAutoResetNotice = true;
+    } else if (!state.capMonth) {
+      state.capMonth = HK_TODAY.monthKey;
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    const BUILTIN_DEALS = [
+      {
+        id: 'mannings-hsbc-winter',
+        title: '萬寧 × 滙豐最紅冬日賞：高達額外 10%「獎賞錢」',
+        merchant: '萬寧門市',
+        category: 'mannings',
+        status: 'verified',
+        dateRange: '2026/11/20 – 2027/02/28',
+        endDate: '2027-02-28',
+        bestPay: '滙豐 Red 卡（須 Reward+ 登記）',
+        desc: '單一簽賬滿 HK$1,000：星期一至日額外 5%；星期五至日再多 5%（合共額外 10% + 0.4% 基本 = 10.4%！）。注意每項獎賞有上限，簽前必先於 Reward+ App 登記。',
+        tag: '週末加碼 🔥',
+        url: 'https://www.redhotoffers.hsbc.com.hk/tc/offer/mannings/',
+        urlLabel: 'HSBC 萬寧活動頁'
+      },
+      {
+        id: 'mannings-88-tracker',
+        title: '萬寧「1 天 / 3 天全場 88 折」快閃追蹤',
+        merchant: '萬寧門市 / 網店',
+        category: 'mannings',
+        status: 'recurring',
+        dateRange: '不定期快閃（留意官方公告）',
+        bestPay: '撞正五至日滿 $1k 用滙豐 Red；否則 Simply Cash',
+        desc: '萬寧會不定時喺週末或月末推出 1 日 / 3 日全場 88 折（官網通常滿 $288 用碼）。唔可同現金優惠券同時使用。一有新日子就按右上「＋ 記低優惠」記錄！',
+        tag: 'Jetso 提醒',
+        url: 'https://www.mannings.com.hk/',
+        urlLabel: '萬寧官方網店'
+      },
+      {
+        id: 'mannings-wed',
+        title: '萬寧「開心星期三 / 氹氹你優惠」',
+        merchant: '萬寧門市',
+        category: 'mannings',
+        status: 'recurring',
+        dateRange: '逢星期三（常規）',
+        bestPay: '滿 $1k 用滙豐 Red（5.4%）；否則 Simply Cash 1.5%',
+        desc: '逢星期三指定個人護理/保健產品有買 3 件滿額送券或出位價優惠。記得檢查條款是否適用於你買嘅產品。',
+        tag: '逢星期三',
+        url: 'https://www.mannings.com.hk/',
+        urlLabel: '萬寧優惠'
+      },
+      {
+        id: 'payme-mcd-jan',
+        title: 'PayMe × 麥當勞快閃券：滿 HK$40 即減 HK$4',
+        merchant: '麥當勞',
+        category: 'payme',
+        status: 'verified',
+        dateRange: '2027/01/01 – 2027/01/10',
+        endDate: '2027-01-10',
+        bestPay: 'PayMe（App 內領券）',
+        desc: '新年元旦快閃！登入 PayMe App 領取麥當勞滿 HK$40 即減 HK$4 優惠券（相當於 9 折），亦留意有冇滙豐 Reward+ 最紅印花卡同步疊加。',
+        tag: '快閃券',
+        url: 'https://www.jetsotoday.com/mcdonalds-20270110/',
+        urlLabel: '詳情參考'
+      },
+      {
+        id: 'alipay-winter-2027',
+        title: 'Alipay 冬日消費獎賞及商戶禮遇（6,000+ 商戶）',
+        merchant: 'AlipayHK 參與商戶',
+        category: 'alipay',
+        status: 'verified',
+        dateRange: '2026/11/18 – 2027/01/05',
+        endDate: '2027-01-05',
+        bestPay: 'AlipayHK（店內掃碼領券）',
+        desc: '於全港超過 6,000 個參與商戶掃指定二維碼解鎖節慶立減券/商戶禮遇（涵蓋麥當勞等餐飲及零售優惠）。',
+        tag: '限時獎賞',
+        url: 'https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/deals-alipay.html',
+        urlLabel: '旅發局活動頁'
+      },
+      {
+        id: 'hsbc-winter-dining-overseas',
+        title: '滙豐「最紅冬日賞－本地餐飲及海外實體店」',
+        merchant: '本地食肆 / 海外實體店',
+        category: 'card',
+        status: 'verified',
+        dateRange: '2026/11/20 – 2027/02/28',
+        endDate: '2027-02-28',
+        bestPay: '滙豐 Red 卡（需達總簽賬門檻＋登記）',
+        desc: '累積合資格簽賬滿 $15,000，當中本地餐飲/海外實體額外 3%（上限 $150 RC）；滿 $30,000 額外 5%（上限 $300 RC）。每單滿 $250 有抽獎機會！',
+        tag: '大額可疊加',
+        url: 'https://www.redhotoffers.hsbc.com.hk/tc/offer/winter-delight/',
+        urlLabel: 'HSBC 冬日賞'
+      },
+      {
+        id: 'hsbc-red-oliveyoung-kr',
+        title: '南韓 Olive Young 實體店 8%「獎賞錢」',
+        merchant: 'Olive Young（韓國門市）',
+        category: 'travel',
+        status: 'verified',
+        dateRange: '常規指定商戶（首 $1,250/月）',
+        bestPay: '滙豐 Red 卡（扣 1.95% FX 後淨 6.05%）',
+        desc: '滙豐 Red 卡 8% 指定海外商戶包括南韓 OLIVE YOUNG 實體店、日本 FamilyMart、Suica 及 Mobile Tmoney！每曆月合計首 $1,250，超額回落至 0.4%。',
+        tag: '韓遊必刷',
+        url: 'https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/',
+        urlLabel: 'HSBC Red 官網'
+      },
+      {
+        id: 'oliveyoung-global-online',
+        title: 'Olive Young Global 網店優惠券＋網購 4%',
+        merchant: 'Olive Young（網店）',
+        category: 'online',
+        status: 'recurring',
+        dateRange: '2027 年 1 月',
+        bestPay: '滙豐 Red 卡（4% 網購；外幣扣 1.95% 淨 2.05%）',
+        desc: 'App 新用戶一般有高折數首單券；平時可疊加網店全場滿額碼。結帳留意若用外幣計算，Red 卡 4% - 1.95% = 淨 2.05%，仍然好過 Simply Cash 外幣（0.05%）。',
+        tag: '查最新 Code',
+        url: 'https://www.everysaving.hk/store/oliveyoung.com',
+        urlLabel: '查看優惠碼'
+      },
+      {
+        id: 'iherb-jan-2027',
+        title: 'iHerb 滿 HK$300 免運費 ＋ 1 月折扣碼檢查',
+        merchant: 'iHerb',
+        category: 'online',
+        status: 'verified',
+        dateRange: '2027 年 1 月（常規滿額免運）',
+        bestPay: '滙豐 Red 卡（4% 網購，未爆 $10,000）',
+        desc: '香港免關稅，買滿 HK$300 即免運費。結帳前先試當月 75–8折 promo code；另外留意銀行會否對海外商戶港幣結帳收約 1% CBF 手續費。',
+        tag: '長期抵買',
+        url: 'https://www.everysaving.hk/store/iherb.com',
+        urlLabel: '查 iHerb 碼'
+      },
+      {
+        id: 'hktvmall-red',
+        title: 'HKTVmall 日常採購：直接刷滙豐 Red 4%',
+        merchant: 'HKTVmall',
+        category: 'online',
+        status: 'verified',
+        dateRange: '長期（每月首 $10,000 網購）',
+        bestPay: '滙豐 Red 卡（4%）；爆額轉 Simply Cash 1.5%',
+        desc: 'HKTVmall 港幣網購直接刷 Red 卡穩賺 4%（無 FX/CBF）。如有限時銀行碼或 PayMe/Alipay 滿減券（折扣 > 4%），先改用電子錢包。',
+        tag: '穩賺 4%',
+        url: 'https://www.hktvmall.com/',
+        urlLabel: 'HKTVmall'
+      },
+      {
+        id: 'foodpanda-keeta',
+        title: 'foodpanda / Keeta 外賣：4% 網購 vs 電子錢包券',
+        merchant: 'foodpanda / Keeta',
+        category: 'online',
+        status: 'recurring',
+        dateRange: '每日 / 每月更新 Promo Code',
+        bestPay: '冇券時用滙豐 Red（4%）；有 >4% 滿減券先轉 AlipayHK/PayMe',
+        desc: '兩個平台經常放出銀行/AlipayHK/PayMe 快閃滿減券。記得：經 AlipayHK / PayMe 付款一般唔計 Red 卡 4%，所以一定要比較「券面即減金額」同「4% 回贈」！',
+        tag: '查今日 Code',
+        url: 'https://www.mrmiles.hk/delivery-code/',
+        urlLabel: '外賣優惠碼合集'
+      },
+      {
+        id: 'parknshop-alipay-jan',
+        title: '百佳 / 超市 × AlipayHK 滿減優惠',
+        merchant: '百佳 / 惠康 / 超市',
+        category: 'alipay',
+        status: 'verified',
+        dateRange: '2027 年 1 月（按 App 券為準）',
+        bestPay: 'AlipayHK（領到滿減券時）；否則 Simply Cash 1.5%',
+        desc: '跨年期間報導指百佳配合 AlipayHK 優惠券最高可減 HK$55。付款前開 AlipayHK「商戶優惠」檢查領券門檻及餘額。',
+        tag: '買餸必睇',
+        url: 'https://www.hk01.com/%E6%95%99%E7%85%AE/60426998/%E8%B6%85%E5%B8%82%E5%84%AA%E6%83%A0-%E7%99%BE%E4%BD%B3-%E6%83%A0%E5%BA%B7-%E4%BD%B3%E5%AE%9D-aeon-41%E6%8A%98%E8%B5%B7-%E7%99%BE%E4%BD%B3%E7%94%A8alipay%E5%86%8D%E6%B8%9B-55',
+        urlLabel: '參考報導'
+      },
+      {
+        id: 'scb-cathay-overseas',
+        title: '渣打國泰 Mastercard：外幣／食肆／酒店 $4/里無上限',
+        merchant: '全球海外 / 本地餐廳',
+        category: 'travel',
+        status: 'verified',
+        dateRange: '長期常規',
+        bestPay: '渣打國泰 Mastercard',
+        desc: '去旅行外幣大額消費主力卡，亦支援國泰/HK Express 官網簽賬優惠。每月自動入國泰戶口免轉換費。',
+        tag: '外遊主力',
+        url: 'https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html',
+        urlLabel: '國泰活動頁'
+      },
+    ];
+
+    const MERCHANTS = [
+      { id: 'hktvmall', label: 'HKTVmall', cat: 'online_hkd', defaultAmt: 400, best: '滙豐 Red 卡（4%）', backup: '渣打 Simply Cash（1.5%）', tip: '港幣網購穩陣 4%；除非 PayMe/Alipay 券減 >4%，否則直接刷卡。', tag: '網購' },
+      { id: 'foodpanda', label: 'foodpanda', cat: 'online_hkd', defaultAmt: 180, best: '滙豐 Red 卡（4%）', backup: 'PayMe / AlipayHK（有 >4% 券時）', tip: '經電子錢包付款唔計 Red 4%；落單前用計算機計吓張券抵唔抵。', tag: '外賣' },
+      { id: 'keeta', label: 'Keeta', cat: 'online_hkd', defaultAmt: 120, best: '滙豐 Red 卡（4%）', backup: 'AlipayHK（領到高面額券時）', tip: '留意 Keeta App 內經常有 AlipayHK/銀行快閃減價券。', tag: '外賣' },
+      { id: 'iherb', label: 'iHerb', cat: 'online_fx', defaultAmt: 450, best: '滙豐 Red 卡（淨約 2.05%–3%）', backup: '渣打國泰（$4/里）', tip: '滿 HK$300 免運費。海外商戶收港幣有機會收約 1% CBF，如用外幣則扣 1.95% FX。', tag: '保健/網購' },
+      { id: 'oy_online', label: 'Olive Young 網店', cat: 'online_fx', defaultAmt: 500, best: '滙豐 Red 卡（淨 2.05%）', backup: '渣打國泰（$4/里）', tip: 'Global 網店多為外幣結算；未爆 Red 月 $10k 上限都係贏 Simply Cash（0.05%）。', tag: '韓妝/網購' },
+      { id: 'oy_kr', label: 'Olive Young 韓國', cat: 'red_designated_fx', defaultAmt: 600, best: '滙豐 Red 卡（淨 6.05%）', backup: '渣打國泰（爆 $1,250 後）', tip: '屬 Red 8% 指定海外商戶（首 $1,250/月），扣 1.95% FX 仲淨賺 6.05%！', tag: '旅遊/韓國' },
+      { id: 'mannings', label: '萬寧門市', cat: 'mannings', defaultAmt: 1000, best: '滙豐 Red（週末滿$1k高達10.4%）', backup: '渣打 Simply Cash（1.5%）', tip: '五至日須登記最紅冬日賞先有額外 10%！88 折日如果撞正週末更加爆抵。', tag: '藥妝' },
+      { id: 'supermarket', label: '百佳 / 惠康', cat: 'supermarket', defaultAmt: 350, best: 'AlipayHK（有券時）/ Simply Cash', backup: '渣打國泰（$6/里）', tip: '一般超市 Red 卡得 0.4%，記得轉用 Simply Cash 1.5% 或者查 AlipayHK 百佳券。', tag: '超市' },
+      { id: 'red_dining', label: '壽司郎 / 譚仔 / Bakehouse', cat: 'red_designated_hkd', defaultAmt: 220, best: '滙豐 Red 卡（8%）', backup: '渣打國泰（$4/里）', tip: 'Red 指定 8% 本地商戶包括壽司郎、譚仔、丸亀、山牛、Bakehouse、Sephora、@cosme、3COINS。', tag: '餐飲/指定' },
+      { id: 'dining_gen', label: '一般本地餐廳', cat: 'dining_hkd', defaultAmt: 400, best: '渣打國泰（$4/里）', backup: '渣打 Simply Cash（1.5%）', tip: 'Red 卡普通實體餐廳得 0.4%！想賺回贈改用渣打國泰或 Simply Cash。', tag: '餐飲' },
+      { id: 'mcd', label: '麥當勞', cat: 'dining_hkd', defaultAmt: 50, best: 'PayMe 券（至1/10滿$40減$4）', backup: '渣打國泰（$4/里）/ HSBC 印花卡', tip: '1/1–1/10 期間有 PayMe 滿 $40 減 $4 快閃券（10% 折扣），記得先去 App 領！', tag: '快餐' },
+      { id: 'travel_fx', label: '去旅行 / 海外實體', cat: 'overseas_fx', defaultAmt: 1500, best: '渣打國泰（$4/里無上限）', backup: 'HSBC Red（僅限日 FamilyMart / 韓 OY）', tip: 'Simply Cash 外幣扣 FX 後只淨 0.05%，一般外幣消費用渣打國泰先抵。', tag: '旅遊' },
+      { id: 'cx_uo', label: '國泰 / HK Express', cat: 'cathay_hkexpress', defaultAmt: 2500, best: '渣打國泰（低至 $2/里*）', backup: '滙豐 Red 卡（4% 網購）', tip: '若當期國泰推廣要求簽賬門檻，請自行對照條款；唔達門檻時 Red 卡 4% 可能更簡單直接。', tag: '機票' },
+    ];
+
+    const DEAL_CATEGORIES = [
+      { id: 'all', label: '全部' },
+      { id: 'mannings', label: '萬寧 / 藥妝' },
+      { id: 'online', label: '外賣 / 網購' },
+      { id: 'alipay', label: 'AlipayHK' },
+      { id: 'payme', label: 'PayMe' },
+      { id: 'card', label: '信用卡' },
+      { id: 'travel', label: '旅遊 / 韓妝' },
+    ];
+
+    const WEEKLY_DATA = [
+      { dow: 1, name: '星期一', items: [{ label: '萬寧 HSBC 額外 5%', note: '須登記滿 $1,000', tone: 'primary' }, { label: 'HSBC Red 網購 4%', note: 'HKTVmall / 外賣', tone: 'muted' }] },
+      { dow: 2, name: '星期二', items: [{ label: '萬寧 HSBC 額外 5%', note: '須登記滿 $1,000', tone: 'primary' }, { label: '一般餐飲用渣打國泰', note: '$4 = 1 里無上限', tone: 'muted' }] },
+      { dow: 3, name: '星期三', items: [{ label: '萬寧開心星期三', note: '指定產品買3件優惠', tone: 'success' }, { label: '萬寧 HSBC 額外 5%', note: '須登記滿 $1,000', tone: 'primary' }] },
+      { dow: 4, name: '星期四', items: [{ label: '萬寧 HSBC 額外 5%', note: '須登記滿 $1,000', tone: 'primary' }, { label: '檢查週末 88 折公告', note: '萬寧多喺週五前公佈', tone: 'warning' }] },
+      { dow: 5, name: '星期五', items: [{ label: '萬寧 HSBC 高達 10.4%', note: '週末加碼！滿 $1,000', tone: 'success' }, { label: 'PayMe 麥當勞 -$4', note: '1/1–1/10 滿 $40', tone: 'primary' }, { label: '留意 1/5 Alipay 截止', note: '冬日消費獎賞', tone: 'warning' }] },
+      { dow: 6, name: '星期六', items: [{ label: '萬寧 HSBC 高達 10.4%', note: '週末加碼！滿 $1,000', tone: 'success' }, { label: '壽司郎 / 譚仔 8%', note: 'HSBC Red 指定商戶', tone: 'primary' }] },
+      { dow: 0, name: '星期日', items: [{ label: '萬寧 HSBC 高達 10.4%', note: '週末加碼！滿 $1,000', tone: 'success' }, { label: 'PayMe / Alipay 券檢查', note: '出街食飯／超市前睇', tone: 'muted' }] },
+    ];
+
+    let selectedDealCat = 'all';
+    let selectedMerchantId = 'hktvmall';
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function fmtHKD(n) {
+      return `${n < 0 ? '-' : ''}HK$${Math.abs(n).toFixed(2)}`;
+    }
+
+    function getDayName(d) {
+      return ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d];
+    }
+
+    function computeOptions() {
+      const cat = document.getElementById('categorySelect').value;
+      const amount = Math.max(0, parseFloat(document.getElementById('amountInput').value) || 0);
+      const alipayCoupon = Math.max(0, parseFloat(document.getElementById('alipayCouponInput').value) || 0);
+      const paymeCoupon = Math.max(0, parseFloat(document.getElementById('paymeCouponInput').value) || 0);
+      const dow = parseInt(document.getElementById('daySelect').value, 10);
+      const mileVal = state.mileValue;
+      const isWeekend = (dow === 5 || dow === 6 || dow === 0);
+      const isFX = (cat === 'online_fx' || cat === 'red_designated_fx' || cat === 'overseas_fx');
+      const fxFee = isFX ? amount * 0.0195 : 0;
+
+      const remOnline = Math.max(0, 10000 - state.onlineSpent);
+      const remDesig = Math.max(0, 1250 - state.desigSpent);
+
+      // HSBC Red
+      let redGross = 0, redNote = '', redRateLabel = '';
+      if (cat === 'online_hkd' || cat === 'online_fx' || cat === 'cathay_hkexpress') {
+        const eligible = Math.min(amount, remOnline);
+        const overflow = Math.max(0, amount - eligible);
+        redGross = eligible * 0.04 + overflow * 0.004;
+        redRateLabel = overflow > 0 ? '4% / 0.4%（爆上限）' : '4% 網購';
+        redNote = overflow > 0
+          ? `首 HK$${eligible.toFixed(0)} 計 4%，其餘 HK$${overflow.toFixed(0)} 計 0.4%`
+          : `計入本月網購 4% 上限（剩餘 HK$${remOnline.toFixed(0)}）`;
+        if (cat === 'online_fx') redNote += ' · 另扣 1.95% FX（如用港幣結算請留意 ~1% CBF）';
+      } else if (cat === 'red_designated_hkd' || cat === 'red_designated_fx') {
+        const eligible = Math.min(amount, remDesig);
+        const overflow = Math.max(0, amount - eligible);
+        redGross = eligible * 0.08 + overflow * 0.004;
+        redRateLabel = overflow > 0 ? '8% / 0.4%（爆上限）' : '8% 指定商戶';
+        redNote = overflow > 0
+          ? `首 HK$${eligible.toFixed(0)} 計 8%，其餘 HK$${overflow.toFixed(0)} 計 0.4%`
+          : `計入本月指定商戶 8% 上限（剩餘 HK$${remDesig.toFixed(0)}）`;
+        if (cat === 'red_designated_fx') redNote += ' · 扣 1.95% FX 後仍賺極高';
+      } else if (cat === 'mannings') {
+        const base = amount * 0.004;
+        if (state.regMannings && amount >= 1000) {
+          const extraEveryday = Math.min(amount * 0.05, 300);
+          const extraWeekend = isWeekend ? Math.min(amount * 0.05, 150) : 0;
+          redGross = base + extraEveryday + extraWeekend;
+          redRateLabel = isWeekend ? '高達 10.4%（週末加碼）' : '5.4%（平日推廣）';
+          redNote = isWeekend
+            ? '已計最紅冬日賞：平日 5% + 五至日額外 5% + 基本 0.4%（設上限）'
+            : '已計最紅冬日賞：平日 5% + 基本 0.4%（五至日再多 5%！）';
+        } else {
+          redGross = base;
+          redRateLabel = '0.4%（未達條件）';
+          redNote = !state.regMannings
+            ? '請於 Reward+ 登記「最紅冬日賞－萬寧」即可享高達 10%'
+            : '單一簽賬未滿 HK$1,000，唔享額外 5–10% 獎賞錢';
+        }
+      } else {
+        redGross = amount * 0.004;
+        redRateLabel = '0.4% 基本';
+        redNote = (cat === 'dining_hkd' || cat === 'overseas_fx')
+          ? '一般回贈只得 0.4%（冬日賞累積達 $15k/$30k 另計額外 3%–5%）'
+          : '非網購／非指定商戶只得 0.4% 基本「獎賞錢」';
+      }
+      const redNet = redGross - fxFee;
+
+      // SCB Cathay
+      let cathayPerMile = 6, cathayRateLabel = '$6 = 1 里', cathayNote = '一般本地港幣簽賬無上限';
+      if (cat === 'cathay_hkexpress') {
+        cathayPerMile = 2; cathayRateLabel = '低至 $2 = 1 里*';
+        cathayNote = '推廣期合資格國泰/HK Express 簽賬低至 $2/里（留意階段條款）';
+      } else if (cat === 'dining_hkd' || cat === 'overseas_fx' || cat === 'online_fx' || cat === 'red_designated_fx') {
+        cathayPerMile = 4; cathayRateLabel = '$4 = 1 里（無上限）';
+        cathayNote = isFX ? '外幣無上限 $4/里，但需扣 1.95% FX 手續費' : '合資格本地食肆無上限 $4/里，每月自動入賬';
+      } else if (cat === 'online_hkd') {
+        cathayNote = '港幣網購多數歸類其他本地簽賬 $6/里（外幣網購 $4/里）';
+      }
+      const cathayMiles = amount / cathayPerMile;
+      const cathayGross = cathayMiles * mileVal;
+
+      // Simply Cash
+      const simplyRate = isFX ? 0.02 : 0.015;
+      const simplyGross = amount * simplyRate;
+      const simplyNet = simplyGross - fxFee;
+
+      const options = [
+        {
+          id: 'red', name: '滙豐 Red 信用卡', short: 'HSBC Red', swatch: 'card-swatch-red',
+          rateLabel: redRateLabel, gross: redGross, fxFee, net: redNet,
+          miles: redGross * 10, note: redNote, unitText: `賺 $${redGross.toFixed(2)} RC`,
+        },
+        {
+          id: 'cathay', name: '渣打國泰 Mastercard', short: 'SCB Cathay', swatch: 'card-swatch-cathay',
+          rateLabel: cathayRateLabel, gross: cathayGross, fxFee, net: cathayGross - fxFee,
+          miles: cathayMiles, note: cathayNote, unitText: `賺 ${Math.round(cathayMiles)} 里`,
+        },
+        {
+          id: 'simply', name: '渣打 Simply Cash', short: 'Simply Cash', swatch: 'card-swatch-scb',
+          rateLabel: isFX ? '2% 外幣（淨 0.05%）' : '1.5% 無上限',
+          gross: simplyGross, fxFee, net: simplyNet, miles: 0,
+          note: isFX ? '2% 回贈扣完 1.95% 外幣手續費後只剩 0.05%，非常唔建議！' : '無上限現金回贈，最啱爆上限後或一般本地消費',
+          unitText: `賺 $${simplyGross.toFixed(2)} 現金`,
+        },
+      ];
+
+      if (alipayCoupon > 0 || !isFX) {
+        options.push({
+          id: 'alipay', name: 'AlipayHK', short: 'AlipayHK', swatch: 'card-swatch-alipay',
+          rateLabel: alipayCoupon > 0 ? `即減 HK$${alipayCoupon.toFixed(0)} 券` : '無券（僅 A. Point）',
+          gross: alipayCoupon > 0 ? alipayCoupon + amount * 0.001 : amount * 0.001,
+          fxFee: 0, net: alipayCoupon > 0 ? alipayCoupon + amount * 0.001 : amount * 0.001, miles: 0,
+          note: alipayCoupon > 0 ? `已計入 HK$${alipayCoupon.toFixed(0)} 即減券（一般唔計 Red 卡 4%）` : '未有輸入優惠券，如有掃碼/滿減券請填入上方比較',
+          unitText: alipayCoupon > 0 ? `慳 $${alipayCoupon.toFixed(2)}` : '基本 A.Point',
+        });
+      }
+      if (paymeCoupon > 0 || !isFX) {
+        options.push({
+          id: 'payme', name: 'PayMe', short: 'PayMe', swatch: 'card-swatch-payme',
+          rateLabel: paymeCoupon > 0 ? `即減 HK$${paymeCoupon.toFixed(0)} 券` : '無券（0% 直接回贈）',
+          gross: paymeCoupon, fxFee: 0, net: paymeCoupon, miles: 0,
+          note: paymeCoupon > 0 ? `已計入 HK$${paymeCoupon.toFixed(0)} 即減券（例如麥當勞滿 $40 減 $4）` : '未有輸入優惠券，如有快閃券請填入上方比較',
+          unitText: paymeCoupon > 0 ? `慳 $${paymeCoupon.toFixed(2)}` : '無即時回贈',
+        });
+      }
+
+      options.sort((a, b) => b.net - a.net);
+      return { options, amount, isFX, dow, isWeekend };
+    }
+
+    function renderPicker() {
+      const { options, amount, isFX, dow, isWeekend } = computeOptions();
+      const winner = options[0];
+      const runnerUp = options[1];
+      const diff = runnerUp ? winner.net - runnerUp.net : 0;
+
+      const paymeRem = daysUntil('2027-01-10');
+      const paymeBadgeText = paymeRem === null ? '' : paymeRem < 0 ? '已到期' : paymeRem === 0 ? '今日截止' : `剩 ${paymeRem} 日`;
+
+      document.getElementById('todayHighlights').innerHTML = `
+        <div class="card stack-sm" style="padding:14px;">
+          <div class="row-between">
+            <span class="text-xs font-semibold text-muted">${getDayName(dow)} · 萬寧</span>
+            <span class="badge ${isWeekend ? 'badge-success' : 'badge-primary'}">${isWeekend ? '最高 10.4%' : '最高 5.4%'}</span>
+          </div>
+          <div class="text-sm font-bold">${isWeekend ? '週末加碼！滿 $1,000 用滙豐 Red' : '平日 5%（留到五至日買更抵）'}</div>
+          <div class="text-xs text-muted">須先於 Reward+ 登記「最紅冬日賞－萬寧」</div>
+        </div>
+        <div class="card stack-sm" style="padding:14px;">
+          <div class="row-between">
+            <span class="text-xs font-semibold text-muted">快閃 · PayMe</span>
+            <span class="badge ${paymeRem !== null && paymeRem < 0 ? 'badge-error' : 'badge-warning'}">${paymeBadgeText}</span>
+          </div>
+          <div class="text-sm font-bold">麥當勞滿 $40 即減 $4</div>
+          <div class="text-xs text-muted">Alipay 冬日消費獎賞至 2027/1/5 截止</div>
+        </div>
+        <div class="card stack-sm" style="padding:14px;">
+          <div class="row-between">
+            <span class="text-xs font-semibold text-muted">本月 Red 卡額度</span>
+            <button type="button" onclick="openCapPanel()" class="btn-link">更新</button>
+          </div>
+          <div class="text-sm font-bold tabular-nums">網購剩 $${Math.max(0, 10000 - state.onlineSpent).toLocaleString()}</div>
+          <div class="text-xs text-muted tabular-nums">指定 8% 剩 $${Math.max(0, 1250 - state.desigSpent).toLocaleString()}</div>
+        </div>
+      `;
+
+      document.getElementById('winnerBox').innerHTML = `
+        <div class="winner-inner">
+          <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+            <div class="swatch-tile ${winner.swatch}">${winner.short.slice(0,2)}</div>
+            <div style="min-width:0;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <span class="badge badge-primary" style="background:var(--card);">最抵推薦</span>
+                <span style="font-size:16px; font-weight:700;">${winner.name}</span>
+              </div>
+              <div class="text-xs text-muted" style="margin-top:3px;">${winner.note}</div>
+            </div>
+          </div>
+          <div style="text-align:left;">
+            <div class="text-lg font-bold tabular-nums">淨值 ${fmtHKD(winner.net)}</div>
+            <div class="text-xs text-muted tabular-nums">
+              ${winner.unitText}${isFX && winner.fxFee > 0 ? `（已扣 FX ${fmtHKD(winner.fxFee)}）` : ''}${diff > 0.05 ? ` · 比第二名多 ${fmtHKD(diff)}` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('comparisonList').innerHTML = options.map((opt, idx) => {
+        const isWin = idx === 0;
+        const pct = amount > 0 ? (opt.net / amount) * 100 : 0;
+        return `
+          <div class="compare-card ${isWin ? 'is-winner' : ''}">
+            <div class="row-between">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <span class="swatch-mini ${opt.swatch}">${idx + 1}</span>
+                <span class="text-xs font-bold">${opt.name}</span>
+              </div>
+              <span class="text-xs font-bold tabular-nums ${opt.net < 0 ? 'text-error' : isWin ? 'text-primary' : ''}">${pct.toFixed(2)}%</span>
+            </div>
+            <div class="row-between tabular-nums">
+              <span class="text-sm font-bold">${fmtHKD(opt.net)}</span>
+              <span class="text-xs text-muted">${opt.rateLabel}</span>
+            </div>
+            <div class="text-xs text-muted">${opt.note}</div>
+            ${opt.miles > 0 ? `<div class="text-xs text-muted tabular-nums divider">等值約 ${Math.round(opt.miles)} Asia Miles</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMerchantChips() {
+      const wrap = document.getElementById('merchantChips');
+      wrap.innerHTML = MERCHANTS.map(m =>
+        `<button data-mid="${m.id}" type="button" class="chip ${m.id === selectedMerchantId ? 'active' : ''}">${escapeHtml(m.label)}</button>`
+      ).join('');
+      wrap.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => selectMerchant(btn.dataset.mid)));
+    }
+
+    function selectMerchant(mid) {
+      const m = MERCHANTS.find(x => x.id === mid);
+      if (!m) return;
+      selectedMerchantId = mid;
+      document.getElementById('categorySelect').value = m.cat;
+      document.getElementById('amountInput').value = m.defaultAmt;
+      document.getElementById('alipayCouponInput').value = 0;
+      document.getElementById('paymeCouponInput').value = (m.id === 'mcd' && (daysUntil('2027-01-10') ?? -1) >= 0) ? 4 : 0;
+      document.getElementById('activeMerchantNote').textContent = `貼士：${m.tip}`;
+      renderMerchantChips();
+      renderPicker();
+    }
+
+    function renderCaps() {
+      const oPct = Math.min(100, (state.onlineSpent / 10000) * 100);
+      const dPct = Math.min(100, (state.desigSpent / 1250) * 100);
+      document.getElementById('onlineCapPct').textContent = `${oPct.toFixed(0)}%`;
+      document.getElementById('onlineCapBar').style.width = `${oPct}%`;
+      document.getElementById('onlineCapBar').style.background = oPct >= 100 ? 'var(--error)' : 'var(--primary)';
+      document.getElementById('onlineCapText').textContent = `已用 $${state.onlineSpent.toLocaleString()} / $10,000（剩 $${Math.max(0, 10000 - state.onlineSpent).toLocaleString()}）`;
+      document.getElementById('onlineCapInput').value = state.onlineSpent;
+
+      document.getElementById('desigCapPct').textContent = `${dPct.toFixed(0)}%`;
+      document.getElementById('desigCapBar').style.width = `${dPct}%`;
+      document.getElementById('desigCapBar').style.background = dPct >= 100 ? 'var(--error)' : 'var(--success)';
+      document.getElementById('desigCapText').textContent = `已用 $${state.desigSpent.toLocaleString()} / $1,250（剩 $${Math.max(0, 1250 - state.desigSpent).toLocaleString()}）`;
+      document.getElementById('desigCapInput').value = state.desigSpent;
+
+      document.getElementById('regMannings').checked = !!state.regMannings;
+      document.getElementById('regWinterDining').checked = !!state.regWinterDining;
+    }
+
+    function openCapPanel() {
+      document.getElementById('capPanel').classList.remove('hidden');
+      renderCaps();
+    }
+
+    function renderDealCategories() {
+      const wrap = document.getElementById('dealCategoryChips');
+      wrap.innerHTML = DEAL_CATEGORIES.map(c =>
+        `<button data-cat="${c.id}" type="button" class="chip ${c.id === selectedDealCat ? 'active' : ''}">${c.label}</button>`
+      ).join('');
+      wrap.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+        selectedDealCat = btn.dataset.cat;
+        renderDealCategories();
+        renderDeals();
+      }));
+    }
+
+    function renderDeals() {
+      const q = (document.getElementById('dealSearch').value || '').trim().toLowerCase();
+      const statusF = document.getElementById('dealStatusFilter').value;
+      const allDeals = [...state.customDeals, ...BUILTIN_DEALS];
+
+      const filtered = allDeals.filter(d => {
+        if (selectedDealCat !== 'all' && d.category !== selectedDealCat) return false;
+        if (statusF === 'verified' && d.status !== 'verified') return false;
+        if (statusF === 'recurring' && d.status !== 'recurring') return false;
+        if (statusF === 'saved' && !state.savedDealIds.includes(d.id)) return false;
+        if (statusF === 'custom' && !d.isCustom) return false;
+        if (q && !`${d.title} ${d.merchant} ${d.bestPay} ${d.desc} ${d.tag || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('dealsGrid');
+      const empty = document.getElementById('dealsEmpty');
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(d => {
+        const isSaved = state.savedDealIds.includes(d.id);
+        const remDays = daysUntil(d.endDate);
+        const isExpired = remDays !== null && remDays < 0;
+        const expiryPill = remDays === null ? '' : isExpired
+          ? `<span class="badge badge-error">已到期</span>`
+          : remDays === 0 ? `<span class="badge badge-warning">今日截止</span>`
+          : remDays <= 7 ? `<span class="badge badge-warning">剩 ${remDays} 日</span>`
+          : `<span class="badge badge-muted">剩 ${remDays} 日</span>`;
+        const statusBadge = d.isCustom
+          ? `<span class="badge badge-primary">自訂</span>`
+          : d.status === 'verified'
+            ? `<span class="badge badge-success">已核實</span>`
+            : `<span class="badge badge-warning">週期/提醒</span>`;
+
+        return `
+          <article class="deal-card ${isExpired ? 'is-expired' : ''}">
+            <div class="row-between" style="align-items:flex-start;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                ${statusBadge}
+                ${expiryPill}
+                <span class="badge badge-muted">${escapeHtml(d.merchant)}</span>
+                ${d.tag ? `<span class="text-xs font-semibold text-primary">${escapeHtml(d.tag)}</span>` : ''}
+              </div>
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <button data-star="${escapeHtml(d.id)}" type="button" class="btn btn-ghost" style="${isSaved ? 'color:var(--warning);' : ''}">${isSaved ? '★ 已收藏' : '☆ 收藏'}</button>
+                ${d.isCustom ? `<button data-del="${escapeHtml(d.id)}" type="button" class="btn btn-ghost text-error">刪除</button>` : ''}
+              </div>
+            </div>
+            <div>
+              <h3 style="margin:0; font-size:14px; font-weight:700;">${escapeHtml(d.title)}</h3>
+              <p class="text-xs text-muted" style="margin:5px 0 0;">${escapeHtml(d.desc)}</p>
+            </div>
+            <div class="deal-footer">
+              <div>
+                <div class="font-semibold">建議：${escapeHtml(d.bestPay || '視消費金額')}</div>
+                <div class="text-muted tabular-nums">${escapeHtml(d.dateRange || '未填寫日期')}</div>
+              </div>
+              ${d.url ? `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold">${escapeHtml(d.urlLabel || '查看詳情')} ↗</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-star]').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.dataset.star;
+        if (state.savedDealIds.includes(id)) {
+          state.savedDealIds = state.savedDealIds.filter(x => x !== id);
+          showToast('已取消收藏');
+        } else {
+          state.savedDealIds.push(id);
+          showToast('已加入收藏');
+        }
+        saveState();
+        renderDeals();
+      }));
+      grid.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.dataset.del;
+        state.customDeals = state.customDeals.filter(x => x.id !== id);
+        state.savedDealIds = state.savedDealIds.filter(x => x !== id);
+        saveState();
+        showToast('已刪除自訂優惠');
+        renderDeals();
+      }));
+    }
+
+    function renderMerchantsTab() {
+      const q = (document.getElementById('merchantSearch').value || '').trim().toLowerCase();
+      const filtered = MERCHANTS.filter(m => !q || `${m.label} ${m.best} ${m.backup} ${m.tip} ${m.tag}`.toLowerCase().includes(q));
+      const grid = document.getElementById('merchantsGrid');
+      grid.innerHTML = filtered.map(m => `
+        <article class="card stack-sm" style="display:flex; flex-direction:column;">
+          <div class="row-between">
+            <h3 style="margin:0; font-size:14px; font-weight:700;">${escapeHtml(m.label)}</h3>
+            <span class="badge badge-muted">${escapeHtml(m.tag)}</span>
+          </div>
+          <div class="text-xs stack-sm" style="gap:3px;">
+            <div><span class="text-muted">首選：</span><strong class="text-success">${escapeHtml(m.best)}</strong></div>
+            <div><span class="text-muted">後備：</span><span>${escapeHtml(m.backup)}</span></div>
+          </div>
+          <p class="text-xs text-muted" style="margin:0;">${escapeHtml(m.tip)}</p>
+          <button data-jump="${m.id}" type="button" class="btn-link" style="margin-top:auto; align-self:flex-start; padding-top:4px;">入計算機比較 →</button>
+        </article>
+      `).join('');
+      grid.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => {
+        switchTab('picker');
+        selectMerchant(btn.dataset.jump);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+    }
+
+    function renderWeekly() {
+      const currentDow = parseInt(document.getElementById('daySelect').value, 10);
+      document.getElementById('weeklyGrid').innerHTML = WEEKLY_DATA.map(day => {
+        const isToday = day.dow === currentDow;
+        return `
+          <div class="day-col ${isToday ? 'is-today' : ''}">
+            <div class="row-between">
+              <span class="text-xs font-bold">${day.name}</span>
+              ${isToday ? '<span class="badge badge-primary">今日</span>' : ''}
+            </div>
+            <div class="stack-sm">
+              ${day.items.map(it => `
+                <div class="day-item tone-${it.tone}">
+                  <div class="font-semibold">${it.label}</div>
+                  <div style="opacity:0.86;">${it.note}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      if (tab === 'deals') renderDeals();
+      if (tab === 'merchants') renderMerchantsTab();
+      if (tab === 'calendar') renderWeekly();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    ['categorySelect','amountInput','alipayCouponInput','paymeCouponInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderPicker);
+      document.getElementById(id).addEventListener('change', renderPicker);
+    });
+    document.getElementById('daySelect').value = HK_TODAY.dow;
+    document.getElementById('daySelect').addEventListener('change', () => { renderPicker(); renderWeekly(); });
+
+    document.getElementById('mileValueSlider').value = state.mileValue;
+    document.getElementById('mileValueLabel').textContent = `HK$${Number(state.mileValue).toFixed(2)} / 里`;
+    document.getElementById('mileValueSlider').addEventListener('input', (e) => {
+      state.mileValue = parseFloat(e.target.value);
+      document.getElementById('mileValueLabel').textContent = `HK$${state.mileValue.toFixed(2)} / 里`;
+      saveState(); renderPicker();
+    });
+
+    document.getElementById('preferCashToggle').checked = state.preferCash;
+    document.getElementById('preferCashToggle').addEventListener('change', (e) => {
+      state.preferCash = e.target.checked; saveState(); renderPicker();
+    });
+
+    document.getElementById('recordSpendBtn').addEventListener('click', () => {
+      const cat = document.getElementById('categorySelect').value;
+      const amt = Math.max(0, parseFloat(document.getElementById('amountInput').value) || 0);
+      if (amt <= 0) return;
+      if (cat === 'online_hkd' || cat === 'online_fx' || cat === 'cathay_hkexpress') {
+        state.onlineSpent += amt; saveState(); renderCaps(); renderPicker();
+        showToast(`已計入 Red 網購上限 +$${amt.toFixed(0)}`);
+      } else if (cat === 'red_designated_hkd' || cat === 'red_designated_fx') {
+        state.desigSpent += amt; saveState(); renderCaps(); renderPicker();
+        showToast(`已計入 Red 指定商戶上限 +$${amt.toFixed(0)}`);
+      } else {
+        showToast('此類別唔會扣減 Red 網購／指定商戶月上限');
+      }
+    });
+
+    document.getElementById('toggleCapDrawerBtn').addEventListener('click', () => {
+      document.getElementById('capPanel').classList.toggle('hidden');
+      renderCaps();
+    });
+    document.getElementById('closeCapPanelBtn').addEventListener('click', () => document.getElementById('capPanel').classList.add('hidden'));
+    document.getElementById('onlineCapInput').addEventListener('input', (e) => { state.onlineSpent = Math.max(0, parseFloat(e.target.value) || 0); saveState(); renderCaps(); renderPicker(); });
+    document.getElementById('desigCapInput').addEventListener('input', (e) => { state.desigSpent = Math.max(0, parseFloat(e.target.value) || 0); saveState(); renderCaps(); renderPicker(); });
+    document.getElementById('addOnline500').addEventListener('click', () => { state.onlineSpent += 500; saveState(); renderCaps(); renderPicker(); });
+    document.getElementById('addDesig200').addEventListener('click', () => { state.desigSpent += 200; saveState(); renderCaps(); renderPicker(); });
+    document.getElementById('resetCapsBtn').addEventListener('click', () => { state.onlineSpent = 0; state.desigSpent = 0; saveState(); renderCaps(); renderPicker(); showToast('已重置本月 Red 卡回贈上限'); });
+    document.getElementById('regMannings').addEventListener('change', (e) => { state.regMannings = e.target.checked; saveState(); renderPicker(); });
+    document.getElementById('regWinterDining').addEventListener('change', (e) => { state.regWinterDining = e.target.checked; saveState(); renderPicker(); });
+
+    document.getElementById('dealSearch').addEventListener('input', renderDeals);
+    document.getElementById('dealStatusFilter').addEventListener('change', renderDeals);
+    document.getElementById('merchantSearch').addEventListener('input', renderMerchantsTab);
+
+    if (state.bannerDismissed) document.getElementById('infoBanner').classList.add('hidden');
+    document.getElementById('dismissBannerBtn').addEventListener('click', () => { state.bannerDismissed = true; saveState(); document.getElementById('infoBanner').classList.add('hidden'); });
+
+    const modal = document.getElementById('addDealModal');
+    const openModal = () => modal.classList.remove('hidden');
+    const closeModal = () => modal.classList.add('hidden');
+    document.getElementById('openAddDealBtn').addEventListener('click', openModal);
+    document.getElementById('closeAddModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelAddModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    document.getElementById('addDealForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const deal = {
+        id: 'custom-' + Date.now(),
+        title: document.getElementById('dealTitleInput').value.trim(),
+        merchant: document.getElementById('dealMerchantInput').value.trim(),
+        category: document.getElementById('dealCatInput').value,
+        bestPay: document.getElementById('dealPayInput').value.trim() || '視優惠條款',
+        dateRange: document.getElementById('dealDateInput').value.trim() || '自訂日期',
+        desc: document.getElementById('dealDescInput').value.trim() || '無額外備註',
+        status: 'custom',
+        isCustom: true,
+        tag: '個人記錄'
+      };
+      state.customDeals.unshift(deal);
+      state.savedDealIds.push(deal.id);
+      saveState();
+      e.target.reset();
+      closeModal();
+      switchTab('deals');
+      showToast('已儲存新優惠至呢部裝置！');
+    });
+
+    // Init
+    document.getElementById('todayBadge').textContent = `${HK_TODAY.display} ${getDayName(HK_TODAY.dow)}`;
+    renderCaps();
+    renderDealCategories();
+    selectMerchant('hktvmall');
+    switchTab(state.activeTab || 'picker');
+    if (capAutoResetNotice) {
+      saveState();
+      showToast(`已進入新月份（${HK_TODAY.monthKey}），自動重置 Red 卡上限！`);
+    }
+  </script>
+</body>
+</html>
