@@ -773,11 +773,13 @@
       return { s: idx % 10, b: idx % 12, idx };
     }
 
-    // 21st century solar-term Jie constants (UTC+8)
-    const JIE_C = [5.4055, 3.87, 5.63, 4.81, 5.52, 5.678, 7.108, 7.5, 7.646, 8.318, 7.438, 7.18];
+    // Solar-term Jie constants (UTC+8) for 20th (1900-1999) and 21st (2000-2099) centuries
+    const JIE_C_20 = [6.11, 4.6295, 6.3826, 5.59, 6.318, 6.5, 7.928, 8.35, 8.44, 9.098, 8.218, 7.9];
+    const JIE_C_21 = [5.4055, 3.87, 5.63, 4.81, 5.52, 5.678, 7.108, 7.5, 7.646, 8.318, 7.438, 7.18];
     function jieDay(year, month1) {
       const y = year % 100;
-      return Math.floor(y * 0.2422 + JIE_C[month1 - 1]) - Math.floor((y - 1) / 4);
+      const c = year < 2000 ? JIE_C_20[month1 - 1] : JIE_C_21[month1 - 1];
+      return Math.floor(y * 0.2422 + c) - Math.floor((y - 1) / 4);
     }
 
     function yearAndMonthPillar(y, m, d) {
