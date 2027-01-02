@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="專屬 1992 年 1 月 5 日（女・辛未年庚子月庚辰日）嘅每日五行運勢、流日干支與今日穿搭顏色指南，支援 iPhone Safari 加至主畫面。" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="今日運勢" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#faf6f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>今日五行運勢 ＆ 穿搭顏色指南</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf6f1;
+      --card: #ffffff;
+      --card-soft: #f5efe7;
+      --fg: #2b2420;
+      --muted: #706258;
+      --border: #e6ddd2;
+      --accent: #b44c38;
+      --accent-fg: #ffffff;
+      --accent-soft: #f9ebe7;
+      --accent-border: #ecc8bf;
+      --wood: #3e7356;
+      --wood-soft: #e8f3ec;
+      --fire: #c44a38;
+      --fire-soft: #fcebe8;
+      --earth: #a67638;
+      --earth-soft: #f8f0e2;
+      --metal: #6e7580;
+      --metal-soft: #eff1f4;
+      --water: #2c6496;
+      --water-soft: #e8f1f8;
+      --link: #9e4231;
+      --shadow: 0 2px 10px rgba(62, 40, 26, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", "Hiragino Sans GB", "Microsoft JhengHei", sans-serif;
+      --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --card: #1f1b18;
+        --card-soft: #27221e;
+        --fg: #f3ece4;
+        --muted: #a99a8e;
+        --border: #342d27;
+        --accent: #d96d57;
+        --accent-fg: #1b1210;
+        --accent-soft: rgba(217, 109, 87, 0.16);
+        --accent-border: rgba(217, 109, 87, 0.35);
+        --wood: #68b88a;
+        --wood-soft: rgba(104, 184, 138, 0.15);
+        --fire: #e67c6a;
+        --fire-soft: rgba(230, 124, 106, 0.16);
+        --earth: #d6a45e;
+        --earth-soft: rgba(214, 164, 94, 0.16);
+        --metal: #b5bcc7;
+        --metal-soft: rgba(181, 188, 199, 0.14);
+        --water: #6aaae0;
+        --water-soft: rgba(106, 170, 224, 0.15);
+        --link: #e99a88;
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: max(30px, env(safe-area-inset-bottom));
+    }
+
+    button, input, select { font-family: inherit; color: inherit; font-size: 13px; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+    @media (min-width: 640px) {
+      .container {
+        padding-left: max(24px, env(safe-area-inset-left));
+        padding-right: max(24px, env(safe-area-inset-right));
+      }
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0 11px;
+    }
+
+    .title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    @media (min-width: 640px) { .title { font-size: 22px; } }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .pill-wood { background: var(--wood-soft); color: var(--wood); }
+    .pill-fire { background: var(--fire-soft); color: var(--fire); }
+    .pill-earth { background: var(--earth-soft); color: var(--earth); }
+    .pill-metal { background: var(--metal-soft); color: var(--metal); }
+    .pill-water { background: var(--water-soft); color: var(--water); }
+    .pill-soft { background: var(--card-soft); color: var(--muted); border-color: var(--border); }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-bottom: -1px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--fg); }
+    .tab-btn.active { color: var(--fg); border-bottom-color: var(--accent); }
+
+    main {
+      padding-top: 18px;
+      padding-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-soft {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+    }
+
+    /* Grids */
+    .grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 820px) {
+      .grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    }
+    @media (min-width: 520px) and (max-width: 819px) {
+      .grid-7 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Date Controls */
+    .date-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .date-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover { background: var(--card-soft); }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-accent:hover { opacity: 0.9; background: var(--accent); }
+
+    .date-input {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      font-size: 13px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(145deg, var(--accent-soft) 0%, var(--card) 58%, var(--wood-soft) 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pillars-strip {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pillar-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      min-width: 66px;
+    }
+    .pillar-box.is-day {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-border);
+    }
+    .pillar-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pillar-gz {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .hero-summary {
+      margin: 0;
+      font-size: 14px;
+      color: var(--fg);
+      line-height: 1.65;
+    }
+
+    /* Outfit Color Cards */
+    .swatch-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .swatch-card.is-top {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .swatch-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .swatch-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+      flex-shrink: 0;
+    }
+    .swatch-dot-sm {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    /* Scores */
+    .score-item { display: flex; flex-direction: column; gap: 5px; }
+    .score-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .section-h {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .list-clean {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .list-clean strong { color: var(--fg); }
+
+    /* Mini info tiles */
+    .mini-tile {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .mini-label { font-size: 12px; color: var(--muted); }
+    .mini-val { font-size: 14px; font-weight: 700; }
+
+    /* 7-day calendar */
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .day-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .day-card.is-selected {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Profile pillar table */
+    .bazi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .bazi-col {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bazi-col.is-me {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .bazi-char {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 0 4px;
+      line-height: 1.6;
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+    .text-xs { font-size: 12px; }
+    .text-muted { color: var(--muted); }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h1 class="title">今日五行運勢 ＆ 穿搭指南</h1>
+            <span class="pill pill-accent">日主・庚金</span>
+          </div>
+          <p class="subtitle">專屬 1992 年 1 月 5 日（女・屬羊・喜火暖局與木生火）</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="liveTodayTag" class="pill pill-soft tabular-nums"></span>
+          <a href="../" class="btn" title="去返 HK Jetso 頁面">HK Jetso ↗</a>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="主導覽">
+        <button data-tab="today" class="tab-btn active" type="button">今日運勢＆穿搭</button>
+        <button data-tab="week" class="tab-btn" type="button">未來 7 日色卡</button>
+        <button data-tab="profile" class="tab-btn" type="button">我的命盤＆五行</button>
+        <button data-tab="guide" class="tab-btn" type="button">五行穿搭色卡</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: TODAY -->
+    <section id="tab-today" class="tab-panel stack-md fade-in">
+      <!-- Date switcher -->
+      <div class="date-bar">
+        <div class="date-nav">
+          <button id="prevDayBtn" type="button" class="btn">← 前一日</button>
+          <button id="goTodayBtn" type="button" class="btn btn-accent">返回今日</button>
+          <button id="nextDayBtn" type="button" class="btn">後一日 →</button>
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted);">
+          <span>指定日期：</span>
+          <input id="datePicker" type="date" class="date-input tabular-nums" />
+        </label>
+      </div>
+
+      <!-- Hero Summary -->
+      <div id="heroCard" class="hero"></div>
+
+      <!-- Outfit Color Recommendations -->
+      <div class="card">
+        <h2 class="section-h">
+          <span>今日穿搭顏色建議</span>
+          <span class="text-xs text-muted" style="font-family:var(--font); font-weight:500;">結合原局喜火木 ＋ 當日流日干支</span>
+        </h2>
+        <div id="outfitGrid" class="grid grid-2"></div>
+      </div>
+
+      <!-- 4-Dimension Fortune Scores -->
+      <div class="card">
+        <h2 class="section-h">
+          <span>今日四維運勢</span>
+          <span id="overallBadge" class="pill pill-accent"></span>
+        </h2>
+        <div id="scoresGrid" class="grid grid-2" style="gap:14px;"></div>
+      </div>
+
+      <!-- Advice + Lucky Bits -->
+      <div class="grid grid-2">
+        <div class="card">
+          <h2 class="section-h"><span>今日宜 ＆ 留意</span></h2>
+          <div class="stack-md">
+            <div>
+              <div class="pill pill-wood" style="margin-bottom:6px;">宜・順勢而為</div>
+              <ul id="doList" class="list-clean"></ul>
+            </div>
+            <div>
+              <div class="pill pill-earth" style="margin-bottom:6px;">留意・温柔避坑</div>
+              <ul id="avoidList" class="list-clean"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-h"><span>今日開運小貼士</span></h2>
+          <div id="luckyTiles" class="grid grid-2"></div>
+          <div id="dailyRelationNote" class="card-soft text-xs text-muted" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 7-DAY OUTFIT CALENDAR -->
+    <section id="tab-week" class="tab-panel stack-md hidden fade-in">
+      <div class="card">
+        <h2 class="section-h">
+          <span>未來 7 日五行色卡預覽</span>
+          <span class="text-xs text-muted" style="font-family:var(--font); font-weight:500;">撳任何一日即可睇詳細建議</span>
+        </h2>
+        <div id="weekGrid" class="grid grid-7"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROFILE -->
+    <section id="tab-profile" class="tab-panel stack-md hidden fade-in">
+      <div class="card stack-md">
+        <div class="row-between">
+          <div>
+            <h2 class="section-h" style="margin:0;">我的基本命盤（女命）</h2>
+            <p class="subtitle">公曆 1992 年 1 月 5 日（星期日）・農曆 1991 年臘月初一</p>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+            <span>補填出生時辰：</span>
+            <select id="hourSelect" class="date-input">
+              <option value="-1">未知時辰（以三柱計算）</option>
+              <option value="0">子時（23:00–00:59）</option>
+              <option value="1">丑時（01:00–02:59）</option>
+              <option value="2">寅時（03:00–04:59）</option>
+              <option value="3">卯時（05:00–06:59）</option>
+              <option value="4">辰時（07:00–08:59）</option>
+              <option value="5">巳時（09:00–10:59）</option>
+              <option value="6">午時（11:00–12:59）</option>
+              <option value="7">未時（13:00–14:59）</option>
+              <option value="8">申時（15:00–16:59）</option>
+              <option value="9">酉時（17:00–18:59）</option>
+              <option value="10">戌時（19:00–20:59）</option>
+              <option value="11">亥時（21:00–22:59）</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="baziGrid" class="bazi-grid"></div>
+        <p class="text-xs text-muted" style="margin:0;">
+          ※ 1992 年立春係 <strong>2 月 4 日 21:58</strong>，小寒係 <strong>1 月 6 日 10:17</strong>；所以你嘅年柱係 <strong>辛未年（屬羊）</strong>、月柱係 <strong>庚子月（仲冬）</strong>、日柱係 <strong>庚辰日（白臘金）</strong>。
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-md">
+          <h2 class="section-h" style="margin:0;">五行分佈（天干地支本氣統計）</h2>
+          <div id="elementBars" class="stack-md"></div>
+          <p id="hourNote" class="text-xs text-muted" style="margin:0;"></p>
+        </div>
+
+        <div class="card stack-md">
+          <h2 class="section-h" style="margin:0;">調候與喜用解讀</h2>
+          <ul class="list-clean">
+            <li><strong>命局特點：</strong>日主 <strong>庚金</strong>（陽金），坐 <strong>辰土</strong> 印星生身，又帶「魁罡」氣質 — 處事聰明果斷、有主見、重承諾、唔易輕言放棄。</li>
+            <li><strong>隆冬缺火：</strong>生於 <strong>子月（農曆仲冬）</strong>，天寒地凍「金寒水冷」，前三柱暫缺 <strong>火、木</strong>，最需要 <strong>火（太陽／爐火）調候暖局</strong>，令金生輝、氣色同貴人運更旺。</li>
+            <li><strong>日常喜用：</strong><span class="pill pill-fire">首喜・火</span> <span class="pill pill-wood">次喜・木</span> — 暖色系穿搭、木質/溫熱飲品、曬朝陽、帶點紅金/玫瑰金或綠色配飾，都好夾你！</li>
+            <li><strong>溫柔提醒：</strong>如日後知道確切出生時辰，可以喺上面補填，時柱有火木定有金水都會影響平衡度。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COLOR GUIDE -->
+    <section id="tab-guide" class="tab-panel stack-md hidden fade-in">
+      <div class="card">
+        <h2 class="section-h">
+          <span>日常五行穿搭＆開運色卡</span>
+          <span class="text-xs text-muted" style="font-family:var(--font); font-weight:500;">以你嘅「庚金・喜火木」命局排優先</span>
+        </h2>
+        <div id="guideGrid" class="grid grid-2"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      提示：iPhone Safari 撳「分享 → 加至主畫面」就會多一個「今日運勢」圖示，每朝一撳即睇今日穿搭顏色！<br />
+      ※ 傳統五行八字與干支分析屬文化參考與生活趣味，穿搭最重要係令自己舒服、開心又有自信。
+    </footer>
+  </main>
+
+  <script>
+    const HOUR_STORAGE_KEY = 'fortune_19920105_hour';
+
+    const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const ZODIAC = ['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
+
+    const STEM_EL = ['木','木','火','火','土','土','金','金','水','水'];
+    const BRANCH_EL = ['水','土','木','木','土','火','火','土','金','金','土','水'];
+    const STEM_YY = [1,0,1,0,1,0,1,0,1,0]; // 1 = 陽, 0 = 陰
+
+    // User natal chart: 1992-01-05 (female) -> 辛未 / 庚子 / 庚辰
+    const NATAL = {
+      year:  { s: 7, b: 7 }, // 辛未 (羊)
+      month: { s: 6, b: 0 }, // 庚子
+      day:   { s: 6, b: 4 }, // 庚辰 (日主: 庚金)
+    };
+    const MY_STEM = NATAL.day.s; // 6 = 庚
+    const MY_EL = '金';
+
+    // Five elements ordering & visual definitions
+    const EL_INFO = {
+      '火': {
+        cls: 'fire', name: '火', role: '首喜調候・暖局貴人',
+        desc: '隆冬庚金最需要火氣温暖，提升氣色、行動力、貴人與好心情。',
+        colors: [
+          { name: '酒紅 / 莓果紅', hex: '#8e2438' },
+          { name: '焦糖磚紅', hex: '#b8503c' },
+          { name: '蜜桃粉 / 珊瑚粉', hex: '#e28f83' },
+          { name: '薰衣草紫', hex: '#9b7eb6' },
+        ],
+        style: '上衣、唇色、絲巾、美甲、暖紅調手袋、玫瑰金飾物',
+        items: '薑茶／熱紅棗水、熱咖啡、溫暖光線、三角/幾何設計',
+        dir: '正南', num: '2、7',
+      },
+      '木': {
+        cls: 'wood', name: '木', role: '次喜財星・疏土生火',
+        desc: '木能疏通旺土並生旺火氣，同時係庚金嘅財星，主靈感、財運同伸展感。',
+        colors: [
+          { name: '牛油果綠', hex: '#7a9e66' },
+          { name: '橄欖綠', hex: '#556b47' },
+          { name: '鼠尾草綠', hex: '#92ab94' },
+          { name: '薄荷青', hex: '#7db5a5' },
+        ],
+        style: '針織衫、西裝外套、綠色小手袋、翡翠/綠幽靈/木珠手串',
+        items: '花茶／抹茶、綠植擺設、行公園吸新鮮空氣、書香',
+        dir: '正東 / 東南', num: '3、8',
+      },
+      '土': {
+        cls: 'earth', name: '土', role: '印星・穩定與靠山',
+        desc: '你原局辰未兩土已夠厚實，平時唔需要堆疊太多深啡重土，用「淺暖奶茶」作平衡就好。',
+        colors: [
+          { name: '暖奶茶 / 燕麥色', hex: '#c8b094' },
+          { name: '焦糖駝色', hex: '#b08354' },
+          { name: '奶油米黃', hex: '#eadbc2' },
+        ],
+        style: '大衣、寬褲、皮帶、托特包（配一點紅或綠即刻有生氣！）',
+        items: '陶瓷杯、南瓜/蕃薯等溫和食材',
+        dir: '東北 / 西南 / 中央', num: '5、0',
+      },
+      '金': {
+        cls: 'metal', name: '金', role: '比劫・氣場與自信',
+        desc: '原局已有三金偏旺，適量奶油白／香檳金可以顯高級俐落，但唔宜全身冰冷銀灰。',
+        colors: [
+          { name: '珍珠奶油白', hex: '#f4efe6' },
+          { name: '香檳金', hex: '#d4be8e' },
+          { name: '柔霧灰', hex: '#a9aeb5' },
+        ],
+        style: '白裇衫、珍珠耳環、金色幼鏈（用暖金比冷銀更夾你！）',
+        items: '簡約俐落剪裁、整潔桌面',
+        dir: '正西 / 西北', num: '4、9',
+      },
+      '水': {
+        cls: 'water', name: '水', role: '食傷・思緒與靈動',
+        desc: '子月本身水寒，適量深藍/霧霾藍能增加柔美感，但冬季陰天少著全身純黑配冷灰，以免令氣場偏寒。',
+        colors: [
+          { name: '霧霾藍', hex: '#6f8ea8' },
+          { name: '牛仔藍', hex: '#48688c' },
+          { name: '藏青 / 炭黑', hex: '#28303d' },
+        ],
+        style: '牛仔褲、晚間派對小黑裙（建議配暖紅唇膏或綠/金飾物中和寒氣！）',
+        items: '溫水多喝少凍飲、聽輕音樂、泡腳保暖',
+        dir: '正北', num: '1、6',
+      },
+    };
+
+    // Ten Gods relative to 庚金 (陽金, idx 6)
+    const TEN_GOD_INFO = {
+      '比肩': { mood: '自主獨立日', baseScore: 76, career: 78, wealth: 70, love: 74, tip: '適合自己拍板處理積壓事務，但小心唔好太固執。', avoid: '同朋友或同事硬碰爭論，或衝動借錢出去。' },
+      '劫財': { mood: '社交破財留意日', baseScore: 70, career: 74, wealth: 62, love: 72, tip: '人緣與行動力強，適合一齊腦暴或團體活動。', avoid: '容易因情緒消費、夾份使大咗，買嘢前記得先睇價格。' },
+      '食神': { mood: '鬆弛享福日', baseScore: 84, career: 78, wealth: 82, love: 86, tip: '心情舒暢有口福！適合傾合作、食好西、做創作或者去睇展。', avoid: '唔好過分拖延要交嘅重要文件，享受同時留少少收尾時間。' },
+      '傷官': { mood: '靈感爆棚日', baseScore: 77, career: 83, wealth: 78, love: 69, tip: '創意與表達欲特別高，適合做簡報、寫內容、搵新玩法。', avoid: '說話直率容易無心傷人，對另一半或上司講慢半拍會更順。' },
+      '偏財': { mood: '靈活進財日', baseScore: 86, career: 82, wealth: 91, love: 82, tip: '容易有小驚喜、優惠着數、額外賞金或者順手做成好 deal！', avoid: '見好就收，唔好貪心盲目追高風險投資。' },
+      '正財': { mood: '踏實收穫日', baseScore: 88, career: 85, wealth: 90, love: 84, tip: '努力見到回報！最適合處理財務規劃、搵客、覆單同儲蓄整理。', avoid: '太過計較細節容易令自己攰，偶爾放輕鬆亦係投資。' },
+      '七殺': { mood: '破局行動日', baseScore: 80, career: 89, wealth: 76, love: 74, tip: '今日有火氣暖局！特別利決斷、解決棘手難題、運動流汗。', avoid: '壓力易轉為急躁，記得飲杯熱水深呼吸，早啲休息。' },
+      '正官': { mood: '貴人提攜日', baseScore: 90, career: 92, wealth: 80, love: 88, tip: '今日氣場溫潤有力！利見重要人物、傾升職／合作、約會加分。', avoid: '唔使太緊張追求完美，大方自然表現自己已經好吸引。' },
+      '偏印': { mood: '靜心充電日', baseScore: 74, career: 76, wealth: 68, love: 72, tip: '直覺敏銳，適合睇書、進修、整理思緒、規劃下星期行程。', avoid: '容易諗太多內耗，約個開心朋友食餐飯或者出街行吓散心。' },
+      '正印': { mood: '安穩被照顧日', baseScore: 81, career: 80, wealth: 75, love: 82, tip: '容易得到長輩／前輩／朋友支持，心神比較安定。', avoid: '小心過於安逸唔想郁，用暖色衫同陽光幫自己提吓神。' },
+    };
+
+    function getTenGod(dayStemIdx) {
+      const myEl = STEM_EL[MY_STEM];
+      const dEl = STEM_EL[dayStemIdx];
+      const sameYY = STEM_YY[MY_STEM] === STEM_YY[dayStemIdx];
+      const order = ['木','火','土','金','水'];
+      const mi = order.indexOf(myEl), di = order.indexOf(dEl);
+      const diff = (di - mi + 5) % 5;
+      if (diff === 0) return sameYY ? '比肩' : '劫財';
+      if (diff === 1) return sameYY ? '食神' : '傷官';
+      if (diff === 2) return sameYY ? '偏財' : '正財';
+      if (diff === 3) return sameYY ? '七殺' : '正官';
+      return sameYY ? '偏印' : '正印';
+    }
+
+    // Verified anchor: 1992-01-05 = 庚辰 (index 16)
+    function dayPillar(y, m, d) {
+      const base = Date.UTC(1992, 0, 5);
+      const target = Date.UTC(y, m - 1, d);
+      const diff = Math.round((target - base) / 86400000);
+      const idx = ((16 + diff) % 60 + 60) % 60;
+      return { s: idx % 10, b: idx % 12, idx };
+    }
+
+    // 21st century solar-term Jie constants (UTC+8)
+    const JIE_C = [5.4055, 3.87, 5.63, 4.81, 5.52, 5.678, 7.108, 7.5, 7.646, 8.318, 7.438, 7.18];
+    function jieDay(year, month1) {
+      const y = year % 100;
+      return Math.floor(y * 0.2422 + JIE_C[month1 - 1]) - Math.floor((y - 1) / 4);
+    }
+
+    function yearAndMonthPillar(y, m, d) {
+      // Year changes at 立春 (Feb jie)
+      const lichun = jieDay(y, 2);
+      const baziYear = (m < 2 || (m === 2 && d < lichun)) ? y - 1 : y;
+      const yIdx = ((baziYear - 1984) % 60 + 60) % 60;
+      const ys = yIdx % 10, yb = yIdx % 12;
+
+      // Month index: 寅(2)=Feb after 立春, ..., 丑(1)=Jan after 小寒, 子(0)=Dec after 大雪
+      const jDay = jieDay(y, m);
+      let mBranch;
+      // Map gregorian month (1..12) to branch if on/after Jie
+      const gToB = [null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0];
+      mBranch = d >= jDay ? gToB[m] : (gToB[m] + 11) % 12;
+
+      // Month offset from 寅月 (0=寅, 1=卯, ..., 10=子, 11=丑)
+      const offsetFromYin = (mBranch - 2 + 12) % 12;
+      // Five Tigers formula (五虎遁): start stem of 寅月
+      const yinStart = ((ys % 5) * 2 + 2) % 10;
+      const ms = (yinStart + offsetFromYin) % 10;
+      return { year: { s: ys, b: yb }, month: { s: ms, b: mBranch }, baziYear };
+    }
+
+    // Branch interactions with 未 (7, year) and 辰 (4, day)
+    function getBranchNote(bIdx) {
+      const notes = [];
+      // Year 未 (羊)
+      if (bIdx === 6) notes.push({ type: 'good', text: '午未六合（太陽暖合年支）· 人緣與貴人加分！' });
+      if (bIdx === 11 || bIdx === 3) notes.push({ type: 'good', text: '亥卯未三合木局 · 財運同靈感流動更順！' });
+      if (bIdx === 1) notes.push({ type: 'warn', text: '丑未相沖（沖年支未羊）· 行程易有變動，留多啲彈性時間。' });
+      if (bIdx === 0) notes.push({ type: 'warn', text: '子未相害 · 容易心急或小誤會，記得放鬆少少。' });
+      // Day 辰 (龍)
+      if (bIdx === 9) notes.push({ type: 'good', text: '辰酉六合 · 處事順滑，合作傾偈易夾！' });
+      if (bIdx === 8 || bIdx === 0) notes.push({ type: 'good', text: '申子辰三合 · 諗嘢快、表達順暢。' });
+      if (bIdx === 10) notes.push({ type: 'warn', text: '辰戌相沖（沖日支辰龍）· 情緒波動略大，重要決定慢半拍。' });
+      if (bIdx === 4) notes.push({ type: 'warn', text: '辰辰自刑 · 易自我挑剔或諗太多，記得多讚自己！' });
+      if (!notes.length) notes.push({ type: 'neutral', text: '地支與你本命（未羊・辰龍）平和無沖，按自己節奏行就最舒服！' });
+      return notes;
+    }
+
+    // Five element generating cycle check for outfit advice
+    function getDailyOutfitPlan(dayStemIdx, dayBranchIdx) {
+      const dStemEl = STEM_EL[dayStemIdx];
+      const dBranchEl = BRANCH_EL[dayBranchIdx];
+      // For 1992-01-05 (冬生庚金，首喜火、次喜木):
+      // Primary: Always anchor with 火 or 木 to warm her chart, dynamically choosing which one bridges today's pillar best!
+      let mainEl = '火', bonusEl = '木', balanceEl = '土', avoidEl = '水';
+      if (dStemEl === '火' || dBranchEl === '火') {
+        mainEl = '木'; bonusEl = '火'; balanceEl = '金'; avoidEl = '水';
+      } else if (dStemEl === '木' || dBranchEl === '木') {
+        mainEl = '火'; bonusEl = '木'; balanceEl = '土'; avoidEl = '金';
+      } else if (dStemEl === '水' || dBranchEl === '水') {
+        mainEl = '火'; bonusEl = '木'; balanceEl = '土'; avoidEl = '水';
+      } else if (dStemEl === '金' || dBranchEl === '金') {
+        mainEl = '火'; bonusEl = '木'; balanceEl = '金'; avoidEl = '土';
+      } else { // 土
+        mainEl = '木'; bonusEl = '火'; balanceEl = '金'; avoidEl = '土';
+      }
+
+      const reasonMap = {
+        '火': `今日「${STEMS[dayStemIdx]}${BRANCHES[dayBranchIdx]}」偏寒或金土重，用<strong>火色（暖紅／磚紅／莓果粉）</strong>暖局提神，氣色最好！`,
+        '木': `今日宜用<strong>木色（牛油果／橄欖／鼠尾草綠）</strong>去疏通氣場兼帶旺財星，成個人睇落清爽又有貴人緣。`,
+      };
+      return [
+        { role: '大吉主色', badge: 'pill-' + EL_INFO[mainEl].cls, el: mainEl, top: true, why: reasonMap[mainEl] },
+        { role: '貴人／加分色', badge: 'pill-' + EL_INFO[bonusEl].cls, el: bonusEl, top: false, why: `可以放喺<strong>手袋、絲巾、美甲、唇色或飾物</strong>做點綴，幫「${mainEl}」加溫流通。` },
+        { role: '百搭平衡色', badge: 'pill-' + EL_INFO[balanceEl].cls, el: balanceEl, top: false, why: `做外套、下身或內搭襯底最易駕馭，顯質感又唔搶氣場。` },
+        { role: '今日宜少用', badge: 'pill-' + EL_INFO[avoidEl].cls, el: avoidEl, top: false, why: avoidEl === '水' ? '全身深黑／冰藍易顯偏寒消耗精神；若真係想著黑色，加返<strong>暖紅唇膏或綠/金飾物</strong>即刻平衡！' : avoidEl === '金' ? '今日金氣已夠，唔好全身冷銀亮灰，加點木色／暖紅會柔和好多。' : '厚重深啡／土黃疊太多易顯沉悶疲倦，配一點綠或暖紅更醒神。' },
+      ];
+    }
+
+    function getHKTodayISO() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit',
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      return `${map.year}-${map.month}-${map.day}`;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return { y, m, d };
+    }
+
+    function shiftISO(iso, delta) {
+      const { y, m, d } = parseISO(iso);
+      const dt = new Date(Date.UTC(y, m - 1, d + delta));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function dowFromISO(iso) {
+      const { y, m, d } = parseISO(iso);
+      return ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    }
+
+    const HK_TODAY_ISO = getHKTodayISO();
+    let selectedISO = HK_TODAY_ISO;
+    let birthHourIdx = parseInt(localStorage.getItem(HOUR_STORAGE_KEY) ?? '-1', 10);
+
+    function calcDailyScores(dp) {
+      const tg = getTenGod(dp.s);
+      const info = TEN_GOD_INFO[tg];
+      const dStemEl = STEM_EL[dp.s], dBranchEl = BRANCH_EL[dp.b];
+      let bonus = 0;
+      if (dStemEl === '火' || dBranchEl === '火') bonus += 6;
+      if (dStemEl === '木' || dBranchEl === '木') bonus += 4;
+      if (dBranchEl === '水') bonus -= 3;
+      const bNotes = getBranchNote(dp.b);
+      if (bNotes.some(n => n.type === 'good')) bonus += 4;
+      if (bNotes.some(n => n.type === 'warn')) bonus -= 5;
+      const clamp = v => Math.max(52, Math.min(96, Math.round(v)));
+      return {
+        tg,
+        info,
+        overall: clamp(info.baseScore + bonus),
+        career: clamp(info.career + bonus * 0.7),
+        wealth: clamp(info.wealth + (dStemEl === '木' || dBranchEl === '木' ? 5 : 0) + bonus * 0.5),
+        love: clamp(info.love + bonus * 0.6),
+        bNotes,
+      };
+    }
+
+    function scoreStars(score) {
+      if (score >= 88) return '★★★★★';
+      if (score >= 80) return '★★★★☆';
+      if (score >= 70) return '★★★☆☆';
+      return '★★☆☆☆';
+    }
+
+    function scoreLabel(score) {
+      if (score >= 88) return '大吉・氣場全開';
+      if (score >= 80) return '順遂・暖心好日';
+      if (score >= 70) return '平穩・保持節奏';
+      return '宜緩・照顧心情';
+    }
+
+    function renderToday() {
+      const { y, m, d } = parseISO(selectedISO);
+      const dp = dayPillar(y, m, d);
+      const ym = yearAndMonthPillar(y, m, d);
+      const dow = dowFromISO(selectedISO);
+      const sc = calcDailyScores(dp);
+      const plan = getDailyOutfitPlan(dp.s, dp.b);
+      const mainElInfo = EL_INFO[plan[0].el];
+
+      document.getElementById('datePicker').value = selectedISO;
+      const isToday = selectedISO === HK_TODAY_ISO;
+
+      document.getElementById('heroCard').innerHTML = `
+        <div class="hero-top">
+          <div>
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span class="pill pill-accent">${isToday ? '今日' : '預覽日'} · ${sc.tg}日</span>
+              <span class="pill pill-${EL_INFO[STEM_EL[dp.s]].cls}">${STEMS[dp.s]}屬${STEM_EL[dp.s]}</span>
+              <span class="pill pill-${EL_INFO[BRANCH_EL[dp.b]].cls}">${BRANCHES[dp.b]}屬${BRANCH_EL[dp.b]}</span>
+            </div>
+            <h2 style="margin:8px 0 2px; font-family:var(--font-serif); font-size:22px;">${y} 年 ${m} 月 ${d} 日（${dow}）</h2>
+            <div class="text-xs text-muted">${sc.info.mood} · ${scoreLabel(sc.overall)}（${scoreStars(sc.overall)}）</div>
+          </div>
+          <div class="pillars-strip">
+            <div class="pillar-box">
+              <div class="pillar-label">流年</div>
+              <div class="pillar-gz">${STEMS[ym.year.s]}${BRANCHES[ym.year.b]}</div>
+            </div>
+            <div class="pillar-box">
+              <div class="pillar-label">流月</div>
+              <div class="pillar-gz">${STEMS[ym.month.s]}${BRANCHES[ym.month.b]}</div>
+            </div>
+            <div class="pillar-box is-day">
+              <div class="pillar-label">流日</div>
+              <div class="pillar-gz" style="color:var(--accent);">${STEMS[dp.s]}${BRANCHES[dp.b]}</div>
+            </div>
+          </div>
+        </div>
+        <p class="hero-summary">
+          你係<strong>冬生庚金</strong>（喜火暖局、木生火），今日逢 <strong>${STEMS[dp.s]}${BRANCHES[dp.b]}日（${sc.tg}）</strong>：最建議著 <strong>${mainElInfo.colors[0].name} / ${mainElInfo.colors[1].name}</strong> 打亮氣場。${sc.info.tip}
+        </p>
+      `;
+
+      // Outfit cards
+      document.getElementById('outfitGrid').innerHTML = plan.map(item => {
+        const ei = EL_INFO[item.el];
+        return `
+          <div class="swatch-card ${item.top ? 'is-top' : ''}">
+            <div class="row-between">
+              <span class="pill ${item.badge}">${item.role}・${ei.name}系</span>
+              <span class="text-xs text-muted">${item.el === '火' ? '暖局' : item.el === '木' ? '財氣/生火' : item.el === '土' ? '穩重' : item.el === '金' ? '俐落' : '柔美'}</span>
+            </div>
+            <div class="swatch-row">
+              ${ei.colors.slice(0, 4).map(c => `<div class="swatch-dot" style="background:${c.hex};" title="${c.name}"></div>`).join('')}
+            </div>
+            <div class="text-xs font-semibold">${ei.colors.map(c => c.name).join('、')}</div>
+            <div class="text-xs text-muted">${item.why}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Scores
+      document.getElementById('overallBadge').textContent = `整體 ${sc.overall} 分`;
+      const dims = [
+        { label: '整體氣場', val: sc.overall, color: 'var(--accent)' },
+        { label: '事業 / 學習', val: sc.career, color: 'var(--wood)' },
+        { label: '財運 / 著數', val: sc.wealth, color: 'var(--earth)' },
+        { label: '感情 / 人際', val: sc.love, color: 'var(--fire)' },
+      ];
+      document.getElementById('scoresGrid').innerHTML = dims.map(x => `
+        <div class="score-item">
+          <div class="score-head"><span>${x.label}</span><span class="tabular-nums">${x.val} / 100</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${x.val}%; background:${x.color};"></div></div>
+        </div>
+      `).join('');
+
+      // Do / Avoid
+      document.getElementById('doList').innerHTML = `
+        <li>${sc.info.tip}</li>
+        <li>配搭 <strong>${mainElInfo.style}</strong>，令成個人更精神有焦點。</li>
+        <li>今日適合 <strong>${mainElInfo.items}</strong>。</li>
+      `;
+      document.getElementById('avoidList').innerHTML = `
+        <li>${sc.info.avoid}</li>
+        ${sc.bNotes.filter(n => n.type === 'warn').map(n => `<li>${n.text}</li>`).join('')}
+        <li>${plan[3].el === '水' ? '少飲冰水凍飲，保暖先係冬生庚金最強開運法！' : '唔好勉強自己做太多瑣事，留少少 Me-time 畀自己。'}</li>
+      `;
+
+      // Lucky bits (auspicious hours biased toward Fire/Wood branches 寅卯巳午)
+      const luckyHours = (dp.s % 2 === 0) ? '巳時 (09–11)、午時 (11–13)' : '卯時 (05–07)、未時 (13–15)';
+      const drinkPick = plan[0].el === '火' ? '熱紅棗桂圓茶 / 拿鐵' : '熱抹茶 / 茉莉花茶';
+      document.getElementById('luckyTiles').innerHTML = `
+        <div class="mini-tile"><span class="mini-label">幸運方位</span><span class="mini-val">${mainElInfo.dir}</span></div>
+        <div class="mini-tile"><span class="mini-label">幸運數字</span><span class="mini-val tabular-nums">${mainElInfo.num}</span></div>
+        <div class="mini-tile"><span class="mini-label">暖身飲品</span><span class="mini-val" style="font-size:13px;">${drinkPick}</span></div>
+        <div class="mini-tile"><span class="mini-label">推薦吉時</span><span class="mini-val" style="font-size:13px;">${luckyHours}</span></div>
+      `;
+
+      document.getElementById('dailyRelationNote').innerHTML =
+        `<strong>與本命互動：</strong>` + sc.bNotes.map(n => n.text).join('　');
+    }
+
+    function renderWeek() {
+      const grid = document.getElementById('weekGrid');
+      const cards = [];
+      for (let i = 0; i < 7; i++) {
+        const iso = shiftISO(HK_TODAY_ISO, i);
+        const { y, m, d } = parseISO(iso);
+        const dp = dayPillar(y, m, d);
+        const sc = calcDailyScores(dp);
+        const plan = getDailyOutfitPlan(dp.s, dp.b);
+        const e1 = EL_INFO[plan[0].el], e2 = EL_INFO[plan[1].el];
+        const label = i === 0 ? '今日' : i === 1 ? '聽日' : dowFromISO(iso);
+        cards.push(`
+          <button type="button" data-iso="${iso}" class="day-card ${iso === selectedISO ? 'is-selected' : ''}">
+            <div class="row-between" style="width:100%;">
+              <span class="text-xs font-bold">${label}</span>
+              <span class="text-xs text-muted tabular-nums">${m}/${d}</span>
+            </div>
+            <div style="font-family:var(--font-serif); font-size:18px; font-weight:700;">${STEMS[dp.s]}${BRANCHES[dp.b]}</div>
+            <div class="text-xs text-muted">${sc.tg} · ${sc.overall} 分</div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span class="swatch-dot-sm" style="background:${e1.colors[0].hex};" title="${e1.colors[0].name}"></span>
+              <span class="swatch-dot-sm" style="background:${e1.colors[1].hex};" title="${e1.colors[1].name}"></span>
+              <span class="swatch-dot-sm" style="background:${e2.colors[0].hex};" title="${e2.colors[0].name}"></span>
+            </div>
+            <div class="text-xs font-semibold" style="color:var(--${e1.cls});">主推・${e1.name}色</div>
+          </button>
+        `);
+      }
+      grid.innerHTML = cards.join('');
+      grid.querySelectorAll('[data-iso]').forEach(btn => btn.addEventListener('click', () => {
+        selectedISO = btn.dataset.iso;
+        switchTab('today');
+        renderToday();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+    }
+
+    function renderProfile() {
+      // Five-Rat for 庚日 (idx 6 -> 丙作初 => 子時 stem 2 丙)
+      const hasHour = birthHourIdx >= 0 && birthHourIdx <= 11;
+      const hourPillar = hasHour ? { s: (2 + birthHourIdx) % 10, b: birthHourIdx } : null;
+
+      const cols = [
+        { label: '年柱（祖輩/生肖）', s: NATAL.year.s, b: NATAL.year.b, sub: '屬羊' },
+        { label: '月柱（仲冬季節）', s: NATAL.month.s, b: NATAL.month.b, sub: '子月水旺' },
+        { label: '日柱（你・日主）', s: NATAL.day.s, b: NATAL.day.b, sub: '庚金・魁罡', isMe: true },
+        hourPillar
+          ? { label: '時柱（自選）', s: hourPillar.s, b: hourPillar.b, sub: '已納入計算' }
+          : { label: '時柱（未填）', missing: true, sub: '可於上方補填' },
+      ];
+
+      document.getElementById('baziGrid').innerHTML = cols.map(c => c.missing ? `
+        <div class="bazi-col" style="opacity:0.65; justify-content:center;">
+          <div class="text-xs text-muted">${c.label}</div>
+          <div class="bazi-char" style="color:var(--muted);">？</div>
+          <div class="text-xs text-muted">${c.sub}</div>
+        </div>
+      ` : `
+        <div class="bazi-col ${c.isMe ? 'is-me' : ''}">
+          <div class="text-xs text-muted">${c.label}</div>
+          <div class="bazi-char" style="color:var(--${EL_INFO[STEM_EL[c.s]].cls});">${STEMS[c.s]}</div>
+          <div class="bazi-char" style="color:var(--${EL_INFO[BRANCH_EL[c.b]].cls});">${BRANCHES[c.b]}</div>
+          <div class="text-xs text-muted">${STEM_EL[c.s]}${BRANCH_EL[c.b]} · ${c.sub}</div>
+        </div>
+      `).join('');
+
+      const counts = { '金': 0, '木': 0, '水': 0, '火': 0, '土': 0 };
+      [NATAL.year, NATAL.month, NATAL.day, ...(hourPillar ? [hourPillar] : [])].forEach(p => {
+        counts[STEM_EL[p.s]]++;
+        counts[BRANCH_EL[p.b]]++;
+      });
+      const total = hasHour ? 8 : 6;
+
+      document.getElementById('elementBars').innerHTML = ['金','土','水','木','火'].map(el => {
+        const ei = EL_INFO[el];
+        const pct = (counts[el] / total) * 100;
+        const badge = (el === '火' || el === '木') ? '（喜用）' : counts[el] >= 3 ? '（偏旺）' : '';
+        return `
+          <div class="score-item">
+            <div class="score-head">
+              <span>${el} <span class="text-xs text-muted">${badge}</span></span>
+              <span class="tabular-nums">${counts[el]} / ${total}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(counts[el] ? pct : 0, 0)}%; background:var(--${ei.cls});"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('hourNote').textContent = hasHour
+        ? `已加入你補填嘅時柱「${STEMS[hourPillar.s]}${BRANCHES[hourPillar.b]}」（按庚日五鼠遁計算），上面五行圖已即時更新為 8 字統計。`
+        : '目前未知出生時辰，以「年月日」前三柱共 6 字統計；若知道出生時間可喺右上角揀返，佢會自動計埋時柱！';
+    }
+
+    function renderGuide() {
+      document.getElementById('guideGrid').innerHTML = ['火','木','土','金','水'].map(el => {
+        const ei = EL_INFO[el];
+        return `
+          <div class="swatch-card ${el === '火' ? 'is-top' : ''}">
+            <div class="row-between">
+              <span class="pill pill-${ei.cls}">${ei.name}系 · ${ei.role}</span>
+            </div>
+            <div class="swatch-row">
+              ${ei.colors.map(c => `<div class="swatch-dot" style="background:${c.hex};" title="${c.name}"></div>`).join('')}
+            </div>
+            <div class="text-xs font-semibold">${ei.colors.map(c => c.name).join('、')}</div>
+            <p class="text-xs text-muted" style="margin:0;">${ei.desc}</p>
+            <div class="text-xs text-muted" style="border-top:1px solid var(--border); padding-top:7px;">
+              <div><strong>穿搭單品：</strong>${ei.style}</div>
+              <div style="margin-top:3px;"><strong>生活開運：</strong>${ei.items}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      if (tab === 'week') renderWeek();
+      if (tab === 'profile') renderProfile();
+      if (tab === 'guide') renderGuide();
+    }
+
+    // Wire events
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('prevDayBtn').addEventListener('click', () => { selectedISO = shiftISO(selectedISO, -1); renderToday(); });
+    document.getElementById('nextDayBtn').addEventListener('click', () => { selectedISO = shiftISO(selectedISO, 1); renderToday(); });
+    document.getElementById('goTodayBtn').addEventListener('click', () => { selectedISO = HK_TODAY_ISO; renderToday(); });
+    document.getElementById('datePicker').addEventListener('change', (e) => { if (e.target.value) { selectedISO = e.target.value; renderToday(); } });
+    document.getElementById('hourSelect').value = String(birthHourIdx);
+    document.getElementById('hourSelect').addEventListener('change', (e) => {
+      birthHourIdx = parseInt(e.target.value, 10);
+      try { localStorage.setItem(HOUR_STORAGE_KEY, String(birthHourIdx)); } catch {}
+      renderProfile();
+    });
+
+    // Init
+    const { y: ty, m: tm, d: td } = parseISO(HK_TODAY_ISO);
+    const tdp = dayPillar(ty, tm, td);
+    document.getElementById('liveTodayTag').textContent = `${tm}/${td} ${STEMS[tdp.s]}${BRANCHES[tdp.b]}日`;
+    renderToday();
+    renderProfile();
+  </script>
+</body>
+</html>

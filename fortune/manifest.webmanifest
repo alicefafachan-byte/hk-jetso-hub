@@ -1,0 +1,15 @@
+{
+  "name": "今日五行運勢 ＆ 穿搭指南",
+  "short_name": "今日運勢",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf6f1",
+  "theme_color": "#b44c38",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
